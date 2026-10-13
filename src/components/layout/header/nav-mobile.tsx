@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 
 import { NAV } from "@/components/layout/nav-config";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,11 @@ import { cn } from "@/lib/utils";
 export function NavMobile() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<"services" | "products" | null>(null);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -33,13 +39,15 @@ export function NavMobile() {
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </button>
 
-      <AnimatePresence>
+      {mounted &&
+        createPortal(
+        <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col bg-surface-dark"
+            className="fixed inset-0 z-[80] flex h-dvh flex-col bg-surface-dark"
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <Logo />
@@ -53,7 +61,7 @@ export function NavMobile() {
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col overflow-y-auto px-5 py-6" aria-label="Móvil">
+            <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6" aria-label="Móvil">
               <AccordionSection
                 label={NAV.services.label}
                 expanded={expanded === "services"}
@@ -122,7 +130,9 @@ export function NavMobile() {
             </nav>
           </motion.div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>,
+        document.body,
+      )}
     </div>
   );
 }
