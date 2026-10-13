@@ -16,6 +16,7 @@ export const NAV = {
       href: p.href,
       title: p.title.replace(" con IA", "").replace("Reconocimiento de ", "Detección de "),
       desc: p.description,
+      badge: p.badge ?? "SaaS",
     })),
   },
   about: { href: "/nosotros", label: "Nosotros" },

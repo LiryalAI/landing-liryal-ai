@@ -11,6 +11,7 @@ import { MegaMenuProducts } from "@/components/layout/header/mega-menu-products"
 import { MegaMenuServices } from "@/components/layout/header/mega-menu-services";
 import { Magnetic } from "@/components/animations/magnetic";
 import { Button } from "@/components/ui/button";
+import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 type OpenMenu = "services" | "products" | null;
@@ -114,7 +115,7 @@ export function NavDesktop() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 z-50 mt-2 w-[min(480px,90vw)] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl"
+              className="absolute top-full right-0 z-50 mt-2 w-[min(640px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl"
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
@@ -132,7 +133,10 @@ export function NavDesktop() {
       </Link>
 
       <Magnetic className="ml-4">
-        <Button href={NAV.contact.href} size="md">
+        <Button
+          href={whatsappHref("Hola, quiero conversar con Liryal.")}
+          size="md"
+        >
           {NAV.contact.label}
         </Button>
       </Magnetic>

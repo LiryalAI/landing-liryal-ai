@@ -8,6 +8,7 @@ const routes = [
   "/servicios/ia-y-automatizacion",
   "/productos/reconocimiento-tuberculosis",
   "/productos/reconocimiento-anemia",
+  "/productos/ai-adoption-platform",
   "/nosotros",
   "/blog",
   "/contacto",

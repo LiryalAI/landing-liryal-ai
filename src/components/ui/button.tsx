@@ -46,6 +46,14 @@ export function Button({
   const classes = cn(buttonVariants({ variant, size, className }));
 
   if (href) {
+    if (/^https?:\/\//.test(href)) {
+      return (
+        <a href={href} className={classes} target="_blank" rel="noopener noreferrer">
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link href={href} className={classes}>
         {children}

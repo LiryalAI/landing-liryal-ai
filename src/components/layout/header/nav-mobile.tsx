@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { NAV } from "@/components/layout/nav-config";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
+import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export function NavMobile() {
@@ -108,13 +109,15 @@ export function NavMobile() {
                 <Button href="/contacto" size="lg" className="w-full justify-center">
                   Agenda tu diagnóstico
                 </Button>
-                <Link
-                  href={NAV.contact.href}
+                <a
+                  href={whatsappHref("Hola, quiero conversar con Liryal.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   className="flex h-12 w-full items-center justify-center rounded-full border border-white/25 bg-white/5 text-sm font-medium text-ink-on-dark backdrop-blur-sm transition-colors hover:bg-white/10"
                 >
                   {NAV.contact.label}
-                </Link>
+                </a>
               </div>
             </nav>
           </motion.div>
