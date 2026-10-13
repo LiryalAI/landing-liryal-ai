@@ -6,6 +6,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: BRAND_NAME,
     url: SITE_URL,
+    logo: `${SITE_URL}/brand/liryal-logo.png`,
     description:
       "Consultora de software: desarrollo a medida, IA y automatización, productos SaaS.",
     sameAs: [] as string[],

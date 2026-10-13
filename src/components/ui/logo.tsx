@@ -1,23 +1,29 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
   className?: string;
+  priority?: boolean;
 };
 
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, priority = false }: LogoProps) {
   return (
     <Link
       href="/"
-      className={cn(
-        "font-display text-xl font-semibold tracking-tight text-white transition-opacity hover:opacity-90",
-        className,
-      )}
+      className={cn("inline-flex shrink-0", className)}
       aria-label="Liryal — Inicio"
     >
-      <span className="text-gradient-brand">liry</span>
-      <span>al</span>
+      <Image
+        src="/brand/liryal-logo.png"
+        alt=""
+        width={380}
+        height={120}
+        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        style={{ height: "2.25rem", width: "auto" }}
+      />
     </Link>
   );
 }

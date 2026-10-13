@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 
 import { organizationJsonLd } from "@/lib/seo/jsonld";
@@ -23,6 +23,10 @@ const display = Bricolage_Grotesque({
   subsets: ["latin"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#020617",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
