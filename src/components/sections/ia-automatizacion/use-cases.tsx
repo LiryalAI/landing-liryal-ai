@@ -40,12 +40,12 @@ export function UseCases() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {CASES.map((c) => (
             <Reveal key={c.title}>
-              <article className="flex gap-4 rounded-2xl border border-border bg-white p-6">
+              <article className="flex gap-4 rounded-2xl border border-border bg-[#070f20] p-6">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
                   <c.icon className="size-6" />
                 </span>
                 <div>
-                  <h3 className="font-display text-lg font-semibold text-ink">
+                  <h3 className="font-display text-lg font-medium text-ink">
                     {c.title}
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>

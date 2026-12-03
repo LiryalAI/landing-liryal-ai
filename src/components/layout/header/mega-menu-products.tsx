@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 
-import { NAV } from "@/components/layout/nav-config";
+import { useNav } from "@/components/layout/nav-config";
+import { useT } from "@/i18n/use-locale";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,8 @@ type MegaMenuProductsProps = {
 };
 
 export function MegaMenuProducts({ onNavigate }: MegaMenuProductsProps) {
+  const NAV = useNav();
+  const t = useT();
   return (
     <div className="grid gap-3 p-4 sm:grid-cols-2">
       {NAV.products.items.map((item, index) => (
@@ -29,15 +32,15 @@ export function MegaMenuProducts({ onNavigate }: MegaMenuProductsProps) {
           <Badge variant="aqua" className="w-fit">
             {item.badge}
           </Badge>
-          <span className="font-medium text-ink group-hover:text-brand">
+          <span className="font-medium text-ink group-hover:text-[#6cc4ff]">
             {item.title}
           </span>
           <span className="text-sm text-muted-foreground">{item.desc}</span>
         </Link>
       ))}
-      <div className="col-span-full flex items-center gap-2 rounded-lg bg-brand/5 px-4 py-3 text-sm text-muted-foreground">
+      <div className="col-span-full flex items-center gap-2 rounded-lg bg-[#1f6fe5]/10 px-4 py-3 text-sm text-muted-foreground">
         <Sparkles className="size-4 shrink-0 text-brand" aria-hidden />
-        Productos de IA para el flujo clínico y la adopción en tu organización.
+        {t.nav.productsNote}
       </div>
     </div>
   );

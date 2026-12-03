@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
 import { organizationJsonLd } from "@/lib/seo/jsonld";
+import { localeInitScript } from "@/i18n/config";
+import { themeInitScript } from "@/lib/theme";
 import { BRAND_NAME, DEFAULT_DESCRIPTION, SITE_URL } from "@/lib/seo/constants";
 
 import "./globals.css";
@@ -18,14 +20,15 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const display = Bricolage_Grotesque({
+const display = Plus_Jakarta_Sans({
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-display-family",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#02050c",
 };
 
 export const metadata: Metadata = {
@@ -53,7 +56,11 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + localeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"

@@ -13,7 +13,7 @@ export function SectionHeading({
   return (
     <h2
       className={cn(
-        'font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl',
+        'font-display text-3xl font-normal tracking-tight text-balance sm:text-4xl md:text-5xl',
         dark ? 'text-ink-on-dark' : 'text-ink',
         className,
       )}

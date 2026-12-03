@@ -13,10 +13,10 @@ export function Badge({
     <span
       className={cn(
         "inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-medium tracking-wider uppercase",
-        variant === "default" && "bg-brand/10 text-brand",
+        variant === "default" && "border border-[#6cc4ff]/30 bg-[#1f6fe5]/15 text-[#9cc8ff]",
         variant === "aqua" && "bg-accent-aqua/15 text-accent-aqua",
         variant === "outline" &&
-          "border border-white/20 bg-white/5 text-ink-on-dark",
+          "glass text-ink-on-dark",
         className,
       )}
       {...props}

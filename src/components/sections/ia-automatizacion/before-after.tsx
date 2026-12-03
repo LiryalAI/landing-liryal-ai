@@ -24,18 +24,18 @@ export function BeforeAfter() {
         <div className="relative mx-auto mt-12 max-w-3xl overflow-hidden rounded-2xl border border-border">
           <div className="grid min-h-[280px] md:grid-cols-2">
             <div
-              className="absolute inset-0 z-10 bg-slate-100 p-8 md:relative md:w-auto"
+              className="tone-keep absolute inset-0 z-10 bg-[linear-gradient(135deg,#1f6fe5,#1556b8)] p-8 text-white md:relative md:w-auto"
               style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
             >
-              <span className="font-mono text-xs text-brand">Con IA</span>
-              <ul className="mt-4 space-y-2 text-sm text-ink">
+              <span className="font-mono text-xs text-[#cfe1ff]">Con IA</span>
+              <ul className="mt-4 space-y-2 text-sm font-medium text-[#eef3ff]">
                 <li>→ Respuesta en segundos</li>
                 <li>→ 60% menos tickets manuales</li>
                 <li>→ Escalado automático 24/7</li>
                 <li>→ Métricas y trazabilidad</li>
               </ul>
             </div>
-            <div className="bg-surface p-8">
+            <div className="bg-[#f3f6fb] p-8">
               <span className="font-mono text-xs text-muted-foreground">Sin IA</span>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 <li>→ Horas de espera</li>

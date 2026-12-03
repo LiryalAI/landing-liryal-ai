@@ -85,7 +85,7 @@ export function ParticleNetwork({ className }: ParticleNetworkProps) {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(91, 91, 245, 0.85)";
+        ctx.fillStyle = "rgba(31, 111, 229, 0.9)";
         ctx.fill();
       }
 
@@ -99,7 +99,7 @@ export function ParticleNetwork({ className }: ParticleNetworkProps) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+            ctx.strokeStyle = `rgba(95, 178, 255, ${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

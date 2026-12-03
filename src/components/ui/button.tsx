@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-[#02050c] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         brand:
-          "bg-brand-gradient text-brand-foreground shadow-lg shadow-brand/25 hover:shadow-xl hover:shadow-brand/30 hover:brightness-110",
+          "bg-brand-gradient text-brand-foreground shadow-[0_10px_30px_-8px_rgb(31_111_229/0.8)] ring-1 ring-white/15 ring-inset hover:shadow-[0_14px_40px_-8px_rgb(59_140_255/0.9)] hover:brightness-110",
         outline:
-          "border border-white/25 bg-white/5 text-ink-on-dark backdrop-blur-sm hover:bg-white/10",
+          "border border-[#9cc8ff]/25 bg-white/5 text-ink-on-dark backdrop-blur-sm hover:border-[#9cc8ff]/60 hover:bg-white/10",
         outlineDark:
-          "border border-ink/15 bg-white text-ink hover:border-brand/40 hover:text-brand",
+          "border border-[#9cc8ff]/25 bg-white/5 text-ink-on-dark backdrop-blur-sm hover:border-[#9cc8ff]/60 hover:bg-white/10",
         ghost: "text-ink-on-dark hover:bg-white/10",
-        ghostDark: "text-ink hover:bg-ink/5",
+        ghostDark: "text-ink-on-dark hover:bg-white/10",
       },
       size: {
         sm: "h-9 px-4 text-sm",

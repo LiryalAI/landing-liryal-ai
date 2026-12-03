@@ -66,7 +66,7 @@ export function HeroSoftware() {
   return (
     <section className="relative min-h-[85svh] overflow-hidden bg-surface-dark pt-24 pb-16">
       <GridBg dark />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_70%_20%,oklch(0.4_0.14_282/0.45),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_70%_20%,oklch(0.4_0.14_258/0.45),transparent)]" />
 
       <Container className="relative z-10">
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -74,7 +74,7 @@ export function HeroSoftware() {
             <Eyebrow dark className="mb-4">
               Desarrollo a medida
             </Eyebrow>
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-normal tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl">
               <SplitText as="span" mode="words">
                 Software a medida que impulsa tu negocio
               </SplitText>

@@ -6,7 +6,8 @@ import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useRef, useState } from "react";
 
-import { NAV } from "@/components/layout/nav-config";
+import { useNav } from "@/components/layout/nav-config";
+import { useT } from "@/i18n/use-locale";
 import { MegaMenuProducts } from "@/components/layout/header/mega-menu-products";
 import { MegaMenuServices } from "@/components/layout/header/mega-menu-services";
 import { Magnetic } from "@/components/animations/magnetic";
@@ -19,6 +20,8 @@ type OpenMenu = "services" | "products" | null;
 const HOVER_DELAY = 120;
 
 export function NavDesktop() {
+  const NAV = useNav();
+  const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState<OpenMenu>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -44,7 +47,7 @@ export function NavDesktop() {
     );
 
   return (
-    <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
+    <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav.main}>
       <div
         className="relative"
         onMouseEnter={() => {
@@ -75,7 +78,7 @@ export function NavDesktop() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 z-50 mt-2 w-[min(520px,90vw)] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl"
+              className="absolute top-full left-0 z-50 mt-2 w-[min(520px,90vw)] overflow-hidden rounded-2xl border border-white/10 bg-[#070f20] shadow-2xl"
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
@@ -115,7 +118,7 @@ export function NavDesktop() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-full right-0 z-50 mt-2 w-[min(640px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl"
+              className="absolute top-full right-0 z-50 mt-2 w-[min(640px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#070f20] shadow-2xl"
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >

@@ -6,13 +6,17 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
-import { NAV } from "@/components/layout/nav-config";
+import { useNav } from "@/components/layout/nav-config";
+import { useT } from "@/i18n/use-locale";
+import { LanguageToggle } from "./language-toggle";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export function NavMobile() {
+  const NAV = useNav();
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<"services" | "products" | null>(null);
   const mounted = useSyncExternalStore(
@@ -33,7 +37,7 @@ export function NavMobile() {
       <button
         type="button"
         className="flex size-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
-        aria-label={open ? "Cerrar menú" : "Abrir menú"}
+        aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
         onClick={() => setOpen(!open)}
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -47,21 +51,21 @@ export function NavMobile() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[80] flex h-dvh flex-col bg-surface-dark"
+            className="tone-keep fixed inset-0 z-[80] flex h-dvh flex-col bg-surface-dark"
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <Logo />
               <button
                 type="button"
                 className="flex size-10 items-center justify-center rounded-lg bg-accent-aqua/20 text-ink-on-dark"
-                aria-label="Cerrar menú"
+                aria-label={t.nav.closeMenu}
                 onClick={() => setOpen(false)}
               >
                 <X className="size-5" />
               </button>
             </div>
 
-            <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6" aria-label="Móvil">
+            <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6" aria-label={t.nav.mobile}>
               <AccordionSection
                 label={NAV.services.label}
                 expanded={expanded === "services"}
@@ -114,11 +118,12 @@ export function NavMobile() {
               </Link>
 
               <div className="mt-auto flex flex-col gap-3 pt-8">
+                <LanguageToggle className="self-center" />
                 <Button href="/contacto" size="lg" className="w-full justify-center">
-                  Agenda tu diagnóstico
+                  {t.nav.freeDiagnosis}
                 </Button>
                 <a
-                  href={whatsappHref("Hola, quiero conversar con Liryal.")}
+                  href={whatsappHref(t.nav.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}

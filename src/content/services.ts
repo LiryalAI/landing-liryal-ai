@@ -1,4 +1,4 @@
-import { Bot, Cloud, Code2, Layers, type LucideIcon } from 'lucide-react';
+import { Bot, Code2, Layers, type LucideIcon } from 'lucide-react';
 
 export type ServiceItem = {
   slug: string;

@@ -11,11 +11,11 @@ export function AdoptionHero() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
         <div>
           <SectionKicker>Programa AI Superpowers</SectionKicker>
-          <DisplayHeading className="mt-5 text-[2.7rem] leading-[1.02] font-bold text-[#0a0f1d] sm:text-6xl md:text-[3.5rem]">
+          <DisplayHeading className="mt-5 text-[2.7rem] leading-[1.02] font-bold text-white sm:text-6xl md:text-[3.5rem]">
             AI Adoption
             <span className="mt-1 block">Platform</span>
           </DisplayHeading>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#525a6c] sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#9aa8c7] sm:text-lg">
             El ecosistema de aprendizaje acelerado para que la adopción de IA sea
             práctica, continua y medible dentro de tu organización e institución
             médica.

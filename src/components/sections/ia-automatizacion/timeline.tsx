@@ -12,7 +12,7 @@ const PHASES = [
 
 export function AiTimeline() {
   return (
-    <Section variant="light" className="bg-white">
+    <Section variant="dark">
       <Container>
         <Reveal>
           <SectionHeading>Roadmap típico de implementación</SectionHeading>
@@ -23,7 +23,7 @@ export function AiTimeline() {
               <li className="relative mb-10 last:mb-0">
                 <span className="absolute -left-[2.35rem] flex size-4 items-center justify-center rounded-full bg-brand" />
                 <span className="font-mono text-xs text-brand">{p.phase}</span>
-                <h3 className="mt-1 font-display text-lg font-semibold text-ink">
+                <h3 className="mt-1 font-display text-lg font-medium text-ink">
                   {p.title}
                 </h3>
                 <p className="text-sm text-muted-foreground">{p.duration}</p>

@@ -1,104 +1,141 @@
-"use client";
+'use client';
 
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
 
-import { SplitText } from "@/components/animations/split-text";
-import { Magnetic } from "@/components/animations/magnetic";
-import { ParticleNetwork } from "@/components/effects/particle-network";
-import { GridBg } from "@/components/effects/grid-bg";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Eyebrow } from "@/components/typography/eyebrow";
-import { Prose } from "@/components/typography/prose";
-import { gsap, registerGsapPlugins } from "@/lib/animations/gsap-config";
+import { Magnetic } from '@/components/animations/magnetic';
+import { ParticleWave } from '@/components/effects/particle-wave';
 
-const METRICS = [
-  { value: "20+", label: "Proyectos" },
-  { value: "100+", label: "Clientes" },
-  { value: "98%", label: "Satisfacción" },
-  { value: "3 sem", label: "MVP típico" },
-];
+import { useT } from '@/i18n/use-locale';
+
+import { HeroVisual } from './hero-visual';
+import { Button } from '@/components/ui/button';
+import { Container } from '@/components/ui/container';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+type Word = { t: string; b?: boolean; blue?: boolean };
 
 export function HeroHome() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const canvasWrapRef = useRef<HTMLDivElement>(null);
+  const t = useT().home.hero;
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const yBack = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
+  const yText = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 80]);
+  const fadeOut = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0]);
 
-  useGSAP(
-    () => {
-      registerGsapPlugins();
+  const fade = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: EASE },
+        };
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      if (canvasWrapRef.current) {
-        gsap.to(canvasWrapRef.current, {
-          y: 80,
-          opacity: 0.6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    },
-    { scope: sectionRef },
-  );
+  let wordIndex = 0;
+  const renderWords = (words: Word[]) =>
+    words.map((w) => {
+      const i = wordIndex++;
+      return (
+        <span key={i} className='inline-block overflow-hidden pb-1 align-bottom'>
+          <motion.span
+            className={
+              'inline-block' +
+              (w.b ? ' font-semibold' : '') +
+              (w.blue ? ' text-gradient-logo' : '')
+            }
+            initial={reduce ? false : { y: '110%' }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 + i * 0.07, ease: EASE }}
+          >
+            {w.t}
+          </motion.span>
+          {' '}
+        </span>
+      );
+    });
 
   return (
     <section
-      ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden bg-surface-dark pt-16"
+      ref={ref}
+      className='bg-navy relative overflow-hidden pt-16 text-ink'
     >
-      <div ref={canvasWrapRef} className="absolute inset-0">
-        <ParticleNetwork />
-        <GridBg dark />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,oklch(0.35_0.12_282/0.5),transparent)]" />
-      </div>
+      <ParticleWave />
+      <div aria-hidden className='bg-grid-navy pointer-events-none absolute inset-0 opacity-60' />
+      <div aria-hidden className='pointer-events-none absolute top-1/3 right-[8%] h-[520px] w-[520px] rounded-full bg-[#1f6fe5]/25 blur-[140px]' />
+      <div aria-hidden className='dark-only pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#02050c]' />
+      <div
+        aria-hidden
+        className='dark-only absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_20%_45%,rgb(2_5_12/0.85),transparent_75%)]'
+      />
+      <Container
+        size='wide'
+        className='relative grid min-h-[calc(100svh-4rem)] items-center gap-14 py-16 lg:grid-cols-[1fr_1.05fr] lg:py-20'
+      >
+        <motion.div style={{ y: yText, opacity: fadeOut }}>
+          <h1 className='font-display text-4xl font-normal leading-[1.1] tracking-tight sm:text-5xl xl:text-[54px]'>
+            <span className='block lg:whitespace-nowrap'>{renderWords(t.line1)}</span>
+            <span className='mt-1 block'>{renderWords(t.line2)}</span>
+          </h1>
 
-      <Container className="relative z-10 py-20 md:py-28">
-        <Eyebrow dark className="mb-6">
-          Consultora de software
-        </Eyebrow>
+          <motion.p
+            {...fade(0.7)}
+            className='mt-7 max-w-xl text-lg font-light leading-relaxed text-[#9aa8c7]'
+          >
+            {t.lead}
+          </motion.p>
 
-        <h1 className="max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl lg:text-7xl">
-          <SplitText as="span" mode="words" className="block">
-            Construimos software que convierte
-          </SplitText>{" "}
-          <span className="text-gradient-brand">ideas en negocio</span>
-        </h1>
-
-        <Prose dark size="lg" muted className="mt-6 max-w-xl">
-          Desarrollo a medida, IA en producción y productos digitales. Sin demos que
-          no escalan — solo tecnología que aporta valor desde el primer sprint.
-        </Prose>
-
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Magnetic>
-            <Button href="/contacto" size="lg">
-              Hablemos
+          <motion.div {...fade(0.85)} className='mt-10 flex flex-wrap gap-4'>
+            <Magnetic>
+              <Button href='/contacto' size='lg' className='group tracking-wide uppercase'>
+                {t.cta}
+                <ArrowUpRight
+                  className='size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
+                  aria-hidden
+                />
+              </Button>
+            </Magnetic>
+            <Button href='#soluciones' variant='outline' size='lg' className='border-[#9cc8ff]/25 hover:border-[#9cc8ff]/60'>
+              {t.secondary}
             </Button>
-          </Magnetic>
-          <Button href="/servicios/desarrollo-de-software-a-medida" variant="outline" size="lg">
-            Ver servicios
-          </Button>
-        </div>
+          </motion.div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-6 border-t border-white/10 pt-10 sm:grid-cols-4">
-          {METRICS.map((m) => (
-            <div key={m.label}>
-              <dt className="font-display text-2xl font-semibold text-ink-on-dark md:text-3xl">
-                {m.value}
-              </dt>
-              <dd className="mt-1 font-mono text-xs tracking-wider text-ink-on-dark/55 uppercase">
-                {m.label}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          <motion.dl {...fade(1)} className='mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-[#9cc8ff]/15 pt-8'>
+            {t.stats.map((st) => (
+              <div key={st.label}>
+                <dt className='font-display text-3xl font-normal text-white sm:text-4xl'>{st.value}</dt>
+                <dd className='mt-1 text-xs leading-snug text-[#8794b3] sm:text-sm'>{st.label}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </motion.div>
+
+        <motion.div style={{ y: yBack }}>
+          <HeroVisual />
+        </motion.div>
       </Container>
+
+      {/* Indicador de scroll */}
+      <motion.a
+        href='#soluciones'
+        aria-label={t.scroll}
+        style={{ opacity: fadeOut }}
+        className='absolute bottom-8 left-1/2 hidden h-10 w-6 -translate-x-1/2 justify-center rounded-full border border-white/25 pt-2 lg:flex'
+      >
+        <motion.span
+          className='block h-2 w-1 rounded-full bg-white/70'
+          animate={reduce ? undefined : { y: [0, 12, 0], opacity: [1, 0.2, 1] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+        />
+      </motion.a>
     </section>
   );
 }

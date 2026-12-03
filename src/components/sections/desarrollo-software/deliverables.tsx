@@ -28,7 +28,7 @@ const ITEMS = [
 
 export function Deliverables() {
   return (
-    <Section variant="light" className="bg-white">
+    <Section variant="dark">
       <Container>
         <Reveal>
           <SectionHeading>Qué entregamos</SectionHeading>
@@ -36,8 +36,8 @@ export function Deliverables() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ITEMS.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.05}>
-              <article className="h-full rounded-2xl border border-border border-t-4 border-t-brand bg-surface p-6">
-                <h3 className="font-display text-lg font-semibold text-ink">
+              <article className="h-full rounded-2xl border border-border border-t-4 border-t-brand bg-white/5 p-6 backdrop-blur">
+                <h3 className="font-display text-lg font-medium text-ink">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">{item.desc}</p>

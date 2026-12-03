@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const solidClass =
   "inline-flex items-center justify-center gap-2 rounded-full bg-[#0a0f1d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1c2438]";
 const outlineClass =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-[#0a0f1d]/12 bg-white px-5 py-3 text-sm font-semibold text-[#0a0f1d] transition hover:border-[#be185d]/40";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-[#070f20] px-5 py-3 text-sm font-semibold text-white transition hover:border-[#1f6fe5]/40";
 
 function ArrowMark({ light }: { light?: boolean }) {
   return (
@@ -62,7 +62,7 @@ export function ProductRouteLink({
       <Link
         href={href}
         className={cn(
-          "text-sm font-bold text-[#be185d] transition hover:text-[#9f1239]",
+          "text-sm font-bold text-[#6cc4ff] transition hover:text-[#9cc8ff]",
           className,
         )}
       >

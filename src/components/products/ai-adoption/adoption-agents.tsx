@@ -51,7 +51,7 @@ export function AdoptionAgents() {
                 "shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition",
                 selected
                   ? "bg-[#0a0f1d] text-white"
-                  : "border border-[#eceae6] bg-white text-[#525a6c] hover:border-[#f3c6d6] hover:text-[#be185d]",
+                  : "border border-[#9cc8ff]/15 bg-[#070f20] text-[#9aa8c7] hover:border-[#6cc4ff]/30 hover:text-[#6cc4ff]",
               )}
             >
               {item.label} ({item.count})
@@ -67,20 +67,20 @@ export function AdoptionAgents() {
             <li
               key={agent.title}
               className={cn(
-                "flex flex-col rounded-[24px] border bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.03)]",
-                vision ? "border-[#f3c6d6]" : "border-[#eceae6]",
+                "flex flex-col rounded-[24px] border bg-[#070f20] p-5 shadow-[0_20px_60px_-25px_rgb(31_111_229/0.45)]",
+                vision ? "border-[#6cc4ff]/30" : "border-[#9cc8ff]/15",
               )}
             >
               <span
                 className={cn(
                   "w-fit rounded-full px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide uppercase",
-                  vision ? "bg-[#fff1f5] text-[#be185d]" : "bg-[#f4f3f1] text-[#525a6c]",
+                  vision ? "bg-[#1f6fe5]/12 text-[#6cc4ff]" : "bg-[#050b1a] text-[#9aa8c7]",
                 )}
               >
                 {agent.tag}
               </span>
-              <h3 className="mt-3 text-[15px] font-bold text-[#0a0f1d]">{agent.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#525a6c]">{agent.description}</p>
+              <h3 className="mt-3 text-[15px] font-bold text-white">{agent.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#9aa8c7]">{agent.description}</p>
               <a
                 href={whatsappHref(
                   `Hola, quiero una demostración del agente ${agent.title} de AI Adoption Platform.`,
@@ -89,7 +89,7 @@ export function AdoptionAgents() {
                 rel="noopener noreferrer"
                 className={cn(
                   "mt-4 text-sm font-bold",
-                  vision ? "text-[#be185d]" : "text-[#0a0f1d]",
+                  vision ? "text-[#6cc4ff]" : "text-white",
                 )}
               >
                 Ejecutar agente →

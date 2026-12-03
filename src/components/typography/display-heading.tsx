@@ -15,7 +15,7 @@ export function DisplayHeading({
   return (
     <Tag
       className={cn(
-        "font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl",
+        "font-display text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl",
         balance && "text-balance",
         className,
       )}

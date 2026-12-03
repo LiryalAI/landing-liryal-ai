@@ -12,7 +12,7 @@ import { COMPANY } from "@/content/company";
 export function HeroAi() {
   return (
     <section className="relative min-h-[90svh] overflow-hidden bg-surface-dark pt-24">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_80%_30%,oklch(0.45_0.18_282/0.5),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_80%_30%,oklch(0.45_0.18_258/0.5),transparent)]" />
 
       <Container className="relative z-10 pb-16">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -20,7 +20,7 @@ export function HeroAi() {
             <Eyebrow dark className="mb-4">
               IA y Automatización
             </Eyebrow>
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-normal tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl">
               <SplitText as="span" mode="words">
                 IA en producción.
               </SplitText>{" "}

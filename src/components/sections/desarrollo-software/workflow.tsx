@@ -24,7 +24,7 @@ const WEEKS = [
 
 export function Workflow() {
   return (
-    <Section variant="dark">
+    <Section variant="light">
       <Container>
         <Reveal className="mx-auto max-w-2xl text-center">
           <SectionHeading dark>
@@ -40,7 +40,7 @@ export function Workflow() {
             <Reveal key={w.week} delay={i * 0.1}>
               <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
                 <span className="font-mono text-xs text-accent-aqua">{w.week}</span>
-                <h3 className="mt-2 font-display text-xl font-semibold text-ink-on-dark">
+                <h3 className="mt-2 font-display text-xl font-medium text-ink-on-dark">
                   {w.title}
                 </h3>
                 <ul className="mt-4 flex flex-col gap-2">

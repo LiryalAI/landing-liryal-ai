@@ -25,7 +25,7 @@ export function DemoRequestBar({ placeholder, action, message }: DemoRequestBarP
   return (
     <form
       onSubmit={onSubmit}
-      className="mx-auto mt-8 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-[#e7e4df] sm:bg-[#fafaf8] sm:p-1.5 sm:pl-5"
+      className="mx-auto mt-8 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-[#9cc8ff]/15 sm:bg-[#050b1a] sm:p-1.5 sm:pl-5"
     >
       <label className="sr-only" htmlFor={inputId}>
         Correo institucional
@@ -38,7 +38,7 @@ export function DemoRequestBar({ placeholder, action, message }: DemoRequestBarP
         value={email}
         onChange={(event) => setEmail(event.target.value)}
         placeholder={placeholder}
-        className="h-12 w-full rounded-full border border-[#e7e4df] bg-white px-5 text-sm text-[#0a0f1d] outline-none placeholder:text-[#8a92a3] focus:border-[#be185d]/40 sm:h-11 sm:border-0 sm:bg-transparent sm:px-0"
+        className="h-12 w-full rounded-full border border-[#9cc8ff]/15 bg-[#070f20] px-5 text-sm text-white outline-none placeholder:text-[#9aa8c7] focus:border-[#1f6fe5]/40 sm:h-11 sm:border-0 sm:bg-transparent sm:px-0"
       />
       <button
         type="submit"

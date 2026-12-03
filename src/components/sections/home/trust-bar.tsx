@@ -1,85 +1,44 @@
-"use client";
+'use client';
 
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { Container } from '@/components/ui/container';
+import { useT } from '@/i18n/use-locale';
+import { cn } from '@/lib/utils';
 
-import { Reveal } from "@/components/animations/reveal";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { Eyebrow } from "@/components/typography/eyebrow";
-import { gsap, registerGsapPlugins } from "@/lib/animations/gsap-config";
+import { SectionHeader } from './home-ui';
 
-const CLIENTS = ["NovaPay", "MediScan", "RetailPro", "DataFlow", "CloudNine", "TechVentures"];
-
-const KPIS = [
-  { end: 20, suffix: "+", label: "Años de experiencia combinada" },
-  { end: 100, suffix: "+", label: "Proyectos entregados" },
-  { end: 98, suffix: "%", label: "Clientes satisfechos" },
-  { end: 15, suffix: "+", label: "Industrias atendidas" },
+/** Wordmarks tipográficos (sustituir por los logos reales en SVG cuando estén). */
+const CLIENTS = [
+  { name: 'NovaPay', cls: 'font-display font-semibold tracking-tight' },
+  { name: 'MediScan', cls: 'font-sans font-light tracking-[0.12em] uppercase text-base' },
+  { name: 'RetailPro', cls: 'font-display font-bold italic' },
+  { name: 'DataFlow', cls: 'font-mono font-medium tracking-tight' },
+  { name: 'CloudNine', cls: 'font-display font-light text-2xl' },
+  { name: 'TechVentures', cls: 'font-sans font-semibold tracking-[0.2em] uppercase text-sm' },
 ];
 
 export function TrustBar() {
-  const kpiRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      registerGsapPlugins();
-
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const nums = kpiRef.current?.querySelectorAll("[data-count]");
-      nums?.forEach((el) => {
-        const target = Number((el as HTMLElement).dataset.count);
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: target,
-          duration: 1.8,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            once: true,
-          },
-          onUpdate: () => {
-            (el as HTMLElement).textContent = String(Math.round(obj.val));
-          },
-        });
-      });
-    },
-    { scope: kpiRef },
-  );
-
+  const t = useT().home.trust;
   return (
-    <Section variant="light">
+    <section className='relative overflow-hidden py-20'>
       <Container>
-        <Reveal>
-          <Eyebrow className="mb-8 text-center">Confían en nosotros</Eyebrow>
-        </Reveal>
-        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 opacity-60 grayscale">
-          {CLIENTS.map((name) => (
-            <span
-              key={name}
-              className="font-display text-lg font-semibold tracking-tight text-ink/40"
-            >
-              {name}
-            </span>
-          ))}
-        </div>
-        <div
-          ref={kpiRef}
-          className="mt-16 grid gap-8 border-t border-border pt-12 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {KPIS.map((kpi) => (
-            <div key={kpi.label} className="text-center lg:text-left">
-              <p className="font-display text-4xl font-semibold text-brand">
-                <span data-count={kpi.end}>0</span>
-                {kpi.suffix}
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">{kpi.label}</p>
-            </div>
-          ))}
-        </div>
+        <SectionHeader align='center' title={t.title} highlight={t.highlight} />
       </Container>
-    </Section>
+      <div className='group relative mt-14 border-y border-[#9cc8ff]/10 py-10 [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)]'>
+        <ul className='flex w-max animate-marquee items-center gap-20 pr-20 group-hover:[animation-play-state:paused] motion-reduce:animate-none'>
+          {[...CLIENTS, ...CLIENTS].map((c, i) => (
+            <li
+              key={i}
+              aria-hidden={i >= CLIENTS.length || undefined}
+              className={cn(
+                'shrink-0 text-xl whitespace-nowrap text-[#7d8bb0] opacity-80 transition-all duration-300 hover:text-white hover:opacity-100 hover:[text-shadow:0_0_24px_rgb(108_196_255/0.8)]',
+                c.cls,
+              )}
+            >
+              {c.name}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

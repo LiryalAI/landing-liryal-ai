@@ -16,6 +16,7 @@ export function Logo({ className, priority = false }: LogoProps) {
       aria-label="Liryal — Inicio"
     >
       <Image
+        className="site-logo"
         src="/brand/liryal-logo.png"
         alt=""
         width={380}

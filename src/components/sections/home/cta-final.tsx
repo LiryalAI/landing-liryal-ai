@@ -1,35 +1,53 @@
-import { Magnetic } from "@/components/animations/magnetic";
-import { Reveal } from "@/components/animations/reveal";
-import { GridBg } from "@/components/effects/grid-bg";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { DisplayHeading } from "@/components/typography/display-heading";
-import { Prose } from "@/components/typography/prose";
+'use client';
+
+import { ArrowUpRight } from 'lucide-react';
+
+import { Magnetic } from '@/components/animations/magnetic';
+import { Reveal } from '@/components/animations/reveal';
+import { ParticleWave } from '@/components/effects/particle-wave';
+import { Button } from '@/components/ui/button';
+import { Container } from '@/components/ui/container';
+import { useT } from '@/i18n/use-locale';
 
 export function CtaFinal() {
+  const t = useT().home.cta;
   return (
-    <Section variant="dark" className="relative overflow-hidden">
-      <GridBg dark />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,oklch(0.45_0.15_282/0.4),transparent)]" />
-      <Container className="relative text-center">
+    <section id='contacto' className='relative scroll-mt-32 px-4 py-24 md:py-32'>
+      <Container size='wide'>
         <Reveal>
-          <DisplayHeading as="h2" className="text-ink-on-dark">
-            ¿Listo para llevar tu proyecto al siguiente nivel?
-          </DisplayHeading>
-          <Prose dark muted className="mx-auto mt-4 max-w-lg">
-            Cuéntanos tu idea. En una sesión gratuita definimos alcance, stack y el
-            camino más rápido a valor.
-          </Prose>
-          <div className="mt-10 flex justify-center">
-            <Magnetic>
-              <Button href="/contacto" size="lg">
-                Hablemos hoy
-              </Button>
-            </Magnetic>
+          <div className='tone-keep border-gradient relative overflow-hidden rounded-[2.5rem] bg-[radial-gradient(ellipse_80%_90%_at_50%_120%,#1f6fe5_0%,#0c1d40_45%,#02050c_80%)] px-6 py-24 text-center md:py-32'>
+            <ParticleWave className='opacity-60' />
+            <div aria-hidden className='bg-grid-navy absolute inset-0' />
+            <div className='relative'>
+              <h2 className='mx-auto max-w-3xl font-display text-4xl font-normal tracking-tight text-white sm:text-5xl md:text-6xl'>
+                {t.titleA} <span className='text-gradient-logo font-normal'>{t.highlight}</span>{t.titleB}
+              </h2>
+              <p className='mx-auto mt-6 max-w-lg text-lg font-light text-[#b9c6e4]'>
+                {t.description}
+              </p>
+              <div className='mt-10 flex flex-wrap justify-center gap-4'>
+                <Magnetic>
+                  <Button href='/contacto' size='lg' className='group tracking-[0.14em] uppercase'>
+                    {t.primary}
+                    <ArrowUpRight
+                      className='size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                      aria-hidden
+                    />
+                  </Button>
+                </Magnetic>
+                <Button
+                  href='/nosotros'
+                  variant='outline'
+                  size='lg'
+                  className='border-[#9cc8ff]/25 hover:border-[#9cc8ff]/60'
+                >
+                  {t.secondary}
+                </Button>
+              </div>
+            </div>
           </div>
         </Reveal>
       </Container>
-    </Section>
+    </section>
   );
 }

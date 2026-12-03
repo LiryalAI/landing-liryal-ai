@@ -29,7 +29,7 @@ export function TechStack() {
                 {items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium text-ink"
+                    className="rounded-lg border border-border bg-[#070f20] px-3 py-2 text-sm font-medium text-ink"
                   >
                     {item}
                   </li>

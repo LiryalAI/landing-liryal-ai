@@ -18,20 +18,20 @@ export function AdoptionRoutes() {
           <article
             key={route.title}
             className={cn(
-              "rounded-[24px] border bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.03)]",
-              featured ? "border-[#f3c6d6] ring-1 ring-[#be185d]/20" : "border-[#eceae6]",
+              "rounded-[24px] border bg-[#070f20] p-5 shadow-[0_20px_60px_-25px_rgb(31_111_229/0.45)]",
+              featured ? "border-[#6cc4ff]/30 ring-1 ring-[#1f6fe5]/20" : "border-[#9cc8ff]/15",
             )}
           >
             <span
               className={cn(
                 "inline-flex rounded-full px-2.5 py-1 font-mono text-[10px] font-bold tracking-wide uppercase",
-                featured ? "bg-[#fff1f5] text-[#be185d]" : "bg-[#f4f3f1] text-[#525a6c]",
+                featured ? "bg-[#1f6fe5]/12 text-[#6cc4ff]" : "bg-[#050b1a] text-[#9aa8c7]",
               )}
             >
               {route.tag}
             </span>
-            <h3 className="mt-3 text-[17px] font-bold text-[#0a0f1d]">{route.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#525a6c]">{route.description}</p>
+            <h3 className="mt-3 text-[17px] font-bold text-white">{route.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#9aa8c7]">{route.description}</p>
           </article>
           );
         })}

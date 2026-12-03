@@ -10,7 +10,7 @@ export default function MarketingLayout({
   return (
     <>
       <Header />
-      <main className="flex-1">
+      <main className="bg-navy flex-1 overflow-x-clip text-ink">
         <ViewTransition>{children}</ViewTransition>
       </main>
       <Footer />

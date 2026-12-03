@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 
 import { NavDesktop } from "./nav-desktop";
 import { NavMobile } from "./nav-mobile";
+import { LanguageToggle } from "./language-toggle";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,16 +23,20 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 right-0 left-0 z-40 border-b transition-all duration-300",
+        "site-header fixed top-0 right-0 left-0 z-40 border-b transition-all duration-500",
         scrolled
-          ? "border-white/10 bg-slate-950/85 backdrop-blur-xl"
-          : "border-white/5 bg-slate-950/55 backdrop-blur-xl",
+          ? "is-scrolled border-[#9cc8ff]/15 bg-[#0c1d40]/70 shadow-[0_12px_40px_-20px_rgb(0_0_0/0.7)] backdrop-blur-xl"
+          : "border-transparent bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-16">
         <Logo priority />
-        <NavDesktop />
-        <NavMobile />
+        <div className="flex items-center gap-3 lg:gap-5">
+          <NavDesktop />
+          <LanguageToggle className="hidden sm:flex" />
+          <ThemeToggle />
+          <NavMobile />
+        </div>
       </div>
     </header>
   );

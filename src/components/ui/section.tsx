@@ -15,10 +15,10 @@ export function Section({
       ref={ref}
       className={cn(
         "relative py-16 md:py-24",
-        variant === "light" && "bg-surface text-ink",
-        variant === "dark" && "bg-surface-dark text-ink-on-dark",
+        variant === "light" && "",
+        variant === "dark" && "bg-[linear-gradient(180deg,transparent,rgb(31_111_229/0.07)_25%,rgb(31_111_229/0.07)_75%,transparent)]",
         variant === "gradient" &&
-          "bg-surface-dark text-ink-on-dark bg-[radial-gradient(ellipse_80%_60%_at_50%_-20%,oklch(0.35_0.12_282),var(--surface-dark))]",
+          "text-ink-on-dark bg-[radial-gradient(ellipse_70%_60%_at_50%_0%,rgb(31_111_229/0.28),transparent_70%)]",
         className,
       )}
       {...props}

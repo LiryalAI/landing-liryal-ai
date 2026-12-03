@@ -14,10 +14,10 @@ export function AdoptionMentor() {
         {ADOPTION_MENTOR.map((item) => (
           <li
             key={item.title}
-            className="rounded-[24px] border border-[#eceae6] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.03)]"
+            className="rounded-[24px] border border-[#9cc8ff]/15 bg-[#070f20] p-5 shadow-[0_20px_60px_-25px_rgb(31_111_229/0.45)]"
           >
-            <h3 className="text-base font-bold text-[#0a0f1d]">{item.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[#525a6c]">{item.description}</p>
+            <h3 className="text-base font-bold text-white">{item.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#9aa8c7]">{item.description}</p>
           </li>
         ))}
       </ul>

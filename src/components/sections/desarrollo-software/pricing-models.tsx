@@ -21,7 +21,7 @@ const MODELS = [
 
 export function PricingModels() {
   return (
-    <Section variant="light">
+    <Section variant="dark">
       <Container>
         <Reveal>
           <SectionHeading>Modelos de colaboración</SectionHeading>
@@ -30,7 +30,7 @@ export function PricingModels() {
           {MODELS.map((m) => (
             <Reveal key={m.title}>
               <article className="flex h-full flex-col rounded-2xl border border-border p-6">
-                <h3 className="font-display text-xl font-semibold text-ink">{m.title}</h3>
+                <h3 className="font-display text-xl font-medium text-ink">{m.title}</h3>
                 <p className="mt-3 flex-1 text-sm text-muted-foreground">{m.desc}</p>
               </article>
             </Reveal>

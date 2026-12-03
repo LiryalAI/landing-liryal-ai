@@ -1,14 +1,15 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useState } from 'react';
+import { Quote } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
-import { Reveal } from "@/components/animations/reveal";
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { SectionHeading } from "@/components/typography/section-heading";
-import { Eyebrow } from "@/components/typography/eyebrow";
-import { TESTIMONIALS } from "@/content/testimonials";
+import { Container } from '@/components/ui/container';
+import { TESTIMONIALS } from '@/content/testimonials';
+import { useT } from '@/i18n/use-locale';
+import { cn } from '@/lib/utils';
+
+import { SectionHeader } from './home-ui';
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
@@ -16,62 +17,65 @@ export function Testimonials() {
 
   useEffect(() => {
     if (reduce) return;
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % TESTIMONIALS.length);
-    }, 6000);
-    return () => clearInterval(id);
-  }, [reduce]);
+    const id = setTimeout(() => setIndex((i) => (i + 1) % TESTIMONIALS.length), 6500);
+    return () => clearTimeout(id);
+  }, [index, reduce]);
 
   const current = TESTIMONIALS[index];
+  const t = useT().home.testimonials;
+  const tx = t.items[index];
 
   return (
-    <Section variant="light">
+    <section className='relative py-24 md:py-32'>
       <Container>
-        <Reveal className="text-center">
-          <Eyebrow className="mb-4">Testimonios</Eyebrow>
-          <SectionHeading>Lo que dicen nuestros clientes</SectionHeading>
-        </Reveal>
+        <SectionHeader align='center' eyebrow={t.eyebrow} title={t.title} highlight={t.highlight} />
 
-        <div className="relative mx-auto mt-12 max-w-3xl min-h-[220px]">
-          <AnimatePresence mode="wait">
-            <motion.blockquote
-              key={current.id}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -16 }}
-              transition={{ duration: 0.4 }}
-              className="text-center"
-            >
-              <p className="text-xl leading-relaxed text-ink md:text-2xl">
-                &ldquo;{current.quote}&rdquo;
-              </p>
-              <footer className="mt-8">
-                <cite className="not-italic">
-                  <span className="font-semibold text-ink">{current.author}</span>
-                  <span className="text-muted-foreground">
-                    {" "}
-                    — {current.role}, {current.company}
+        <div className='glass border-gradient relative mx-auto mt-14 max-w-4xl overflow-hidden rounded-3xl px-8 py-12 md:px-16 md:py-16'>
+          <div aria-hidden className='absolute -top-24 -right-24 size-72 rounded-full bg-[#1f6fe5]/25 blur-[90px]' />
+          <Quote className='relative size-10 text-[#6cc4ff]' strokeWidth={1.2} aria-hidden />
+          <div className='relative min-h-[180px]'>
+            <AnimatePresence mode='wait'>
+              <motion.blockquote
+                key={current.id}
+                initial={reduce ? false : { opacity: 0, y: 16, filter: 'blur(6px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={reduce ? undefined : { opacity: 0, y: -16, filter: 'blur(6px)' }}
+                transition={{ duration: 0.5 }}
+              >
+                <p className='mt-6 font-display text-2xl leading-snug font-normal text-white md:text-3xl'>
+                  {tx?.quote ?? current.quote}
+                </p>
+                <footer className='mt-8 flex items-center gap-4'>
+                  <span className='flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-[#3b8cff] to-[#1f6fe5] font-semibold text-white'>
+                    {current.author.charAt(0)}
                   </span>
-                </cite>
-              </footer>
-            </motion.blockquote>
-          </AnimatePresence>
+                  <cite className='not-italic'>
+                    <span className='block font-medium text-white'>{current.author}</span>
+                    <span className='text-sm text-[#9aa8c7]'>
+                      {tx?.role ?? current.role}, {current.company}
+                    </span>
+                  </cite>
+                </footer>
+              </motion.blockquote>
+            </AnimatePresence>
+          </div>
 
-          <div className="mt-8 flex justify-center gap-2">
-            {TESTIMONIALS.map((_, i) => (
+          <div className='relative mt-10 flex gap-2'>
+            {TESTIMONIALS.map((item, i) => (
               <button
-                key={i}
-                type="button"
-                aria-label={`Testimonio ${i + 1}`}
-                className={`size-2 rounded-full transition-colors ${
-                  i === index ? "bg-brand" : "bg-ink/20"
-                }`}
+                key={item.id}
+                type='button'
+                aria-label={`${t.label} ${i + 1}`}
                 onClick={() => setIndex(i)}
+                className={cn(
+                  'h-1 rounded-full transition-all duration-500',
+                  i === index ? 'w-10 bg-[#6cc4ff]' : 'w-4 bg-white/20 hover:bg-white/40',
+                )}
               />
             ))}
           </div>
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }
