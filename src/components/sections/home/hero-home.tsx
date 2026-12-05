@@ -42,7 +42,8 @@ export function HeroHome() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   // El parallax solo en escritorio: en móvil texto e imagen van apilados y se taparían.
-  const still = reduce || !useIsDesktop();
+  const isDesktop = useIsDesktop();
+  const still = reduce || !isDesktop;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const yBack = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -60]);
   const yText = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : 80]);
