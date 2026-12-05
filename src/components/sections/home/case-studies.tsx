@@ -15,8 +15,8 @@ import { NavyBackdrop, SectionHeader } from './home-ui';
 /** Imagen de portada por caso; sin imagen se usa una portada gráfica con la métrica. */
 const THUMBS: Record<string, string> = {
   'health-ai': '/products/gradcam-overlay.jpg',
-  'lung-cancer': '/products/rx-torax.webp',
-  anemia: '/products/vision-clinician.png',
+  'lung-cancer': '/products/tac-nodulo-seguimiento.webp',
+  anemia: '/products/frotis-anemia.webp',
 };
 
 export function CaseStudies() {

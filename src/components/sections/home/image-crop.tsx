@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils';
 
 export const VISOR = { src: '/products/visor-radiologico.jpg', w: 1024, h: 587 };
 export const CLINICIAN = { src: '/products/vision-clinician.png', w: 1024, h: 1024 };
+export const SMEAR = { src: '/products/frotis-anemia.webp', w: 896, h: 1128 };
+export const CT = { src: '/products/tac-nodulo-seguimiento.webp', w: 822, h: 506 };
 
 export type Img = typeof VISOR;
 

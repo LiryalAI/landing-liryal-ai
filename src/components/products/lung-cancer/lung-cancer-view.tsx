@@ -35,6 +35,11 @@ const COPY = {
       { title: 'Análisis con IA', text: 'Modelos ligeros, entrenados por destilación de conocimiento, localizan regiones sospechosas en segundos.' },
       { title: 'Priorización', text: 'El caso se marca y se ordena en la lista de trabajo para que el especialista lo revise primero.' },
     ],
+    ctKicker: 'Seguimiento en tomografía',
+    ctTitle: 'Compara el mismo nódulo entre estudios',
+    ctDesc: 'La IA localiza el nódulo en la TAC y lo sigue entre estudios del mismo paciente, en cortes axial, frontal y sagital, para ver si cambia de tamaño.',
+    ctAlt: 'Visor de tomografía de tórax comparando dos estudios con el nódulo pulmonar marcado por la IA',
+    ctPoints: ['Localización automática del nódulo', 'Comparación lado a lado entre estudios', 'Vistas axial, frontal y sagital'],
     teamKicker: 'Para el equipo clínico',
     teamTitle: 'La IA señala; el especialista decide',
     teamPoints: [
@@ -67,6 +72,11 @@ const COPY = {
       { title: 'AI analysis', text: 'Lightweight models, trained through knowledge distillation, locate suspicious regions in seconds.' },
       { title: 'Prioritization', text: 'The case is flagged and moved up the worklist so the specialist reviews it first.' },
     ],
+    ctKicker: 'CT follow-up',
+    ctTitle: 'Compare the same nodule across studies',
+    ctDesc: 'The AI locates the nodule on CT and tracks it across studies of the same patient, in axial, coronal and sagittal views, to see whether it changes in size.',
+    ctAlt: 'Chest CT viewer comparing two studies with the lung nodule flagged by the AI',
+    ctPoints: ['Automatic nodule localization', 'Side-by-side comparison across studies', 'Axial, coronal and sagittal views'],
     teamKicker: 'For the clinical team',
     teamTitle: 'AI flags; the specialist decides',
     teamPoints: [
@@ -221,6 +231,33 @@ export function LungCancerView() {
             />
           </Reveal>
         </div>
+      </ProductBlock>
+
+      {/* Seguimiento en tomografía */}
+      <ProductBlock>
+        <ProductIntro kicker={t.ctKicker} title={t.ctTitle} description={t.ctDesc} />
+        <Reveal variant='card' className='mt-12'>
+          <div className='tone-keep overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#1b1f27] shadow-[0_40px_80px_-40px_rgb(28_31_94/0.6)]'>
+            <Image
+              src='/products/tac-nodulo-seguimiento.webp'
+              alt={t.ctAlt}
+              width={822}
+              height={506}
+              sizes='(min-width: 1280px) 1100px, 92vw'
+              className='h-auto w-full'
+            />
+          </div>
+        </Reveal>
+        <Stagger className='mt-8 grid gap-3 sm:grid-cols-3'>
+          {t.ctPoints.map((p) => (
+            <StaggerItem key={p}>
+              <p className='glass flex h-full items-center gap-3 rounded-2xl px-5 py-4 text-[15px] text-[#9aa8c7]'>
+                <span className='size-1.5 shrink-0 rounded-full bg-[#ff5a4a]' />
+                {p}
+              </p>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </ProductBlock>
 
       {/* Equipo clínico */}

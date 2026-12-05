@@ -10,7 +10,7 @@ import { Reveal } from '@/components/animations/reveal';
 import { useT } from '@/i18n/use-locale';
 import { cn } from '@/lib/utils';
 
-import { CLINICIAN, Crop, type Img, VISOR } from './image-crop';
+import { CT, Crop, type Img, SMEAR, VISOR } from './image-crop';
 
 const AUTO_MS = 5000;
 
@@ -40,8 +40,8 @@ const SOLUTIONS: Solution[] = [
     title: 'Anemia',
     tagline: 'Análisis hematológico apoyado por IA',
     href: '/productos/reconocimiento-anemia',
-    tablet: { img: CLINICIAN, r: [0, 240, 520, 565], alt: 'Radiografía de tórax en la estación de trabajo' },
-    phoneCrop: { img: VISOR, r: [14, 168, 142, 288] },
+    tablet: { img: SMEAR, r: [0, 150, 896, 710], alt: 'Frotis de sangre con células identificadas por la IA' },
+    phoneCrop: { img: SMEAR, r: [150, 560, 450, 860] },
     phone: { label: 'Hemograma', status: 'Hb baja', ok: false },
   },
   {
@@ -49,9 +49,9 @@ const SOLUTIONS: Solution[] = [
     title: 'Cáncer de pulmón',
     tagline: 'Nódulos sospechosos señalados en radiografías de tórax',
     href: '/productos/deteccion-cancer-pulmon',
-    tablet: { img: VISOR, r: [42, 0, 982, 587], alt: 'Radiografía de tórax con nódulo pulmonar señalado por la IA' },
-    phoneCrop: { img: VISOR, r: [156, 172, 278, 282] },
-    phone: { label: 'Rx tórax PA', status: 'Nódulo sospechoso', ok: false },
+    tablet: { img: CT, r: [0, 0, 822, 506], alt: 'Tomografía de tórax con nódulo pulmonar señalado por la IA' },
+    phoneCrop: { img: CT, r: [20, 120, 140, 240] },
+    phone: { label: 'TAC tórax', status: 'Nódulo sospechoso', ok: false },
   },
 ];
 
