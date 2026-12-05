@@ -1,5 +1,5 @@
 import { DisplayHeading } from "@/components/typography/display-heading";
-import { TB_METRICS, TB_PAGE } from "@/content/clinical-vision";
+import { TB_METRICS } from "@/content/clinical-vision";
 import { cn } from "@/lib/utils";
 
 import { ProductRouteLink, WhatsappCta } from "../shared/product-actions";
@@ -32,7 +32,7 @@ export function TbHero() {
           <WhatsappCta message="Hola, quiero una demostración de la estación de diagnóstico clínico de Liryal.">
             Solicitar demostración
           </WhatsappCta>
-          <ProductRouteLink href={TB_PAGE.adoptionHref}>Explorar Platform</ProductRouteLink>
+          <ProductRouteLink href="/productos/deteccion-cancer-pulmon">Ver cáncer de pulmón</ProductRouteLink>
         </div>
       </div>
 

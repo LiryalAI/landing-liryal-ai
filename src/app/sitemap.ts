@@ -7,7 +7,6 @@ const routes = [
   "/productos/reconocimiento-tuberculosis",
   "/productos/deteccion-cancer-pulmon",
   "/productos/reconocimiento-anemia",
-  "/productos/ai-adoption-platform",
   "/nosotros",
   "/blog",
   "/contacto",

@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Activity, ArrowUpRight, Droplet, GraduationCap, Hospital, ScanLine } from 'lucide-react';
+import { Activity, ArrowUpRight, Droplet, Hospital, ListOrdered, ScanLine } from 'lucide-react';
 
 import { Reveal } from '@/components/animations/reveal';
 import { Container } from '@/components/ui/container';
@@ -32,10 +32,10 @@ const ITEMS = [
     href: '/productos/reconocimiento-anemia',
   },
   {
-    icon: GraduationCap,
-    title: 'AI Adoption Platform',
-    desc: 'Aprendizaje aplicado, mentoría y agentes para equipos de salud.',
-    href: '/productos/ai-adoption-platform',
+    icon: ListOrdered,
+    title: 'Triaje con IA',
+    desc: 'Prioriza los estudios urgentes para que el radiólogo los vea primero.',
+    href: '/productos/reconocimiento-tuberculosis',
   },
   {
     icon: Hospital,

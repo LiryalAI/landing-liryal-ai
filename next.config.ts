@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/servicios/:path*", destination: "/", permanent: true },
+      { source: "/productos/ai-adoption-platform", destination: "/", permanent: true },
     ];
   },
 };

@@ -45,13 +45,13 @@ const SOLUTIONS: Solution[] = [
     phone: { label: 'Hemograma', status: 'Hb baja', ok: false },
   },
   {
-    id: 'ai-adoption',
-    title: 'AI Adoption',
-    tagline: 'Aprendizaje, mentoría y agentes para tu equipo',
-    href: '/productos/ai-adoption-platform',
-    tablet: { img: VISOR, r: [42, 0, 982, 587], alt: 'Plataforma de Liryal con herramientas de análisis asistido' },
-    phoneCrop: { img: CLINICIAN, r: [125, 300, 345, 600] },
-    phone: { label: 'Ruta de adopción', status: 'En curso', ok: true },
+    id: 'cancer-pulmon',
+    title: 'Cáncer de pulmón',
+    tagline: 'Nódulos sospechosos señalados en radiografías de tórax',
+    href: '/productos/deteccion-cancer-pulmon',
+    tablet: { img: VISOR, r: [42, 0, 982, 587], alt: 'Radiografía de tórax con nódulo pulmonar señalado por la IA' },
+    phoneCrop: { img: VISOR, r: [156, 172, 278, 282] },
+    phone: { label: 'Rx tórax PA', status: 'Nódulo sospechoso', ok: false },
   },
 ];
 

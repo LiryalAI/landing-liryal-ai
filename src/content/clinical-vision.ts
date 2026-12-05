@@ -1,6 +1,5 @@
 export const TB_PAGE = {
   href: "/productos/reconocimiento-tuberculosis",
-  adoptionHref: "/productos/ai-adoption-platform",
 } as const;
 
 export const TB_METRICS = [
@@ -78,13 +77,13 @@ export const TB_CAPABILITIES = [
     tone: "rose",
   },
   {
-    tag: "Adopción organizacional",
-    title: "AI Adoption Platform y Superpowers",
+    tag: "Integración hospitalaria",
+    title: "Integración con PACS y HIS",
     description:
-      "Ecosistema de aprendizaje acelerado: rutas por rol, mentoría continua y 16 agentes autónomos preentrenados listos para desplegar en tu hospital.",
-    metricLabel: "Plataforma integrada",
-    metric: "Abrir ecosistema unificado",
-    href: TB_PAGE.adoptionHref,
+      "La IA de Liryal se conecta con los visores DICOM y los sistemas del hospital para trabajar dentro del flujo clínico existente.",
+    metricLabel: "Flujo clínico",
+    metric: "Solicitar una demo",
+    href: "/contacto",
     wide: true,
     tone: "sky",
   },

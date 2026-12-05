@@ -28,12 +28,4 @@ export const PRODUCTS: ProductItem[] = [
     description: "Análisis hematológico asistido por inteligencia artificial.",
     badge: "SaaS",
   },
-  {
-    slug: "ai-adoption-platform",
-    href: "/productos/ai-adoption-platform",
-    title: "AI Adoption Platform",
-    description:
-      "Aprendizaje aplicado, mentoría continua y agentes listos para adoptar IA.",
-    badge: "Plataforma",
-  },
 ];
