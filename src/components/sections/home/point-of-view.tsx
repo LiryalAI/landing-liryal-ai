@@ -9,6 +9,7 @@ import { useLocale } from '@/i18n/use-locale';
 import {
   gsap,
   prefersReducedMotion,
+  ScrollTrigger,
   registerGsapPlugins,
   useGSAP,
 } from '@/lib/animations/gsap-config';
@@ -31,10 +32,10 @@ const COPY = {
 } as const;
 
 /**
- * "Punto de vista" estilo qure.ai. En escritorio la sección se fija y el scroll
- * dirige la escena: las letras de la 1ª frase ruedan hacia arriba (tambor 3D),
- * un barrido de color cruza la pantalla y la 2ª frase entra rodando.
- * En móvil o con movimiento reducido, cada frase aparece al entrar en pantalla.
+ * "Punto de vista" estilo qure.ai: las dos frases se alternan en el mismo sitio.
+ * Las letras entran y salen rodando (tambor 3D) mientras un barrido de color
+ * cruza el fondo. Corre en bucle solo mientras la sección está en pantalla.
+ * Con movimiento reducido se ve la 1ª frase fija.
  */
 export function PointOfView() {
   const locale = useLocale();
@@ -47,66 +48,43 @@ export function PointOfView() {
       const el = ref.current;
       if (!el || prefersReducedMotion()) return;
 
-      const mm = gsap.matchMedia();
+      const frames = gsap.utils.toArray<HTMLElement>('[data-pov-frame]', el);
+      const letters = frames.map((f) => f.querySelectorAll<HTMLElement>('[data-k]'));
+      const sweep = el.querySelector<HTMLElement>('[data-sweep]');
+      const ST = 0.014;
+      const IN = { yPercent: 0, rotationX: 0, duration: 0.9, stagger: ST, ease: 'emph' };
+      const OUT = { yPercent: -165, rotationX: 80, duration: 0.7, stagger: ST, ease: 'glide' };
 
-      mm.add('(min-width: 1024px)', () => {
-        const frames = gsap.utils.toArray<HTMLElement>('[data-pov-frame]', el);
-        const letters = frames.map((f) => f.querySelectorAll<HTMLElement>('[data-k]'));
-        const sweep = el.querySelector<HTMLElement>('[data-sweep]');
-        const ST = 0.012;
+      // Las frases se alternan en el mismo sitio (sin fijar la sección), como qure.ai.
+      gsap.set(frames, { autoAlpha: 1 });
+      gsap.set(letters, { yPercent: 165, rotationX: -80 });
 
-        // La 1ª frase ya está visible al llegar: así la sección nunca queda en blanco.
-        gsap.set(frames, { autoAlpha: 1 });
-        gsap.set(letters[0], { yPercent: 0, rotationX: 0 });
-        gsap.set(letters[1], { yPercent: 165, rotationX: -80 });
-
-        const tl = gsap.timeline({
-          defaults: { ease: 'emph' },
-          scrollTrigger: {
-            trigger: el,
-            start: 'top top',
-            end: '+=120%',
-            pin: true,
-            scrub: 0.8,
-          },
-        });
-
-        tl.fromTo(sweep, { xPercent: -90, opacity: 0 }, { xPercent: -20, opacity: 0.9, duration: 0.8, ease: 'glide' }, 0)
-          // Barrido cruza y cambia de frase
-          .to(sweep, { xPercent: 90, opacity: 0.9, duration: 1.6, ease: 'glide' })
-          .to(
-            letters[0],
-            { yPercent: -165, rotationX: 80, duration: 0.8, stagger: ST, ease: 'glide' },
-            '<+0.1',
-          )
-          .to(letters[1], { yPercent: 0, rotationX: 0, duration: 0.9, stagger: ST }, '<+0.45')
-          .to(sweep, { opacity: 0.45, duration: 0.6, ease: 'glide' });
+      const tl = gsap.timeline({ repeat: -1, paused: true });
+      letters.forEach((l, i) => {
+        tl.to(l, IN)
+          .to(sweep, { xPercent: i % 2 ? -40 : 40, opacity: 0.85, duration: 1.4, ease: 'glide' }, '<')
+          .to({}, { duration: 2.2 })
+          .to(l, OUT)
+          .set(l, { yPercent: 165, rotationX: -80 });
       });
 
-      mm.add('(max-width: 1023px)', () => {
-        gsap.utils.toArray<HTMLElement>('[data-pov-frame]', el).forEach((f) => {
-          gsap.fromTo(
-            f.querySelectorAll('[data-k]'),
-            { yPercent: 165, rotationX: -80 },
-            {
-              yPercent: 0,
-              rotationX: 0,
-              duration: 0.9,
-              ease: 'emph',
-              stagger: 0.015,
-              scrollTrigger: { trigger: f, start: 'top 80%', once: true },
-            },
-          );
-        });
+      const st = ScrollTrigger.create({
+        trigger: el,
+        start: 'top 75%',
+        end: 'bottom 25%',
+        onToggle: (self) => (self.isActive ? tl.play() : tl.pause()),
       });
 
-      return () => mm.revert();
+      return () => {
+        st.kill();
+        tl.kill();
+      };
     },
     { scope: ref, dependencies: [locale] },
   );
 
   return (
-    <section ref={ref} className='pov relative overflow-hidden lg:h-screen'>
+    <section ref={ref} className='pov relative overflow-hidden'>
       {/* Manchas de luz que derivan + barrido de color */}
       <div aria-hidden className='pointer-events-none absolute inset-0'>
         <div className='pov-blob pov-blob--a' />
@@ -115,17 +93,17 @@ export function PointOfView() {
         <div data-sweep className='pov-sweep' />
       </div>
 
-      <Container className='relative flex h-full flex-col py-24 lg:py-20'>
+      <Container className='relative flex flex-col py-20 md:py-28'>
         <MetaIn className='font-mono text-xs tracking-[0.14em] text-[#6cc4ff] uppercase'>
           {t.label}
         </MetaIn>
 
-        <div className='relative mt-12 grid flex-1 items-center gap-24 lg:mt-0 lg:gap-0'>
+        <div className='relative mt-10 grid min-h-[2.3em] items-center text-[clamp(2.6rem,7.5vw,7rem)] md:mt-12'>
           {t.statements.map(([a, b], i) => (
             <p
               key={`${locale}-${i}`}
               data-pov-frame
-              className='font-display text-[clamp(2.6rem,7.5vw,7rem)] leading-[1.02] font-light tracking-[-0.035em] lg:col-start-1 lg:row-start-1 lg:text-center'
+              className={`${i > 0 ? 'invisible ' : ''}col-start-1 row-start-1 font-display text-[1em] leading-[1.02] font-light tracking-[-0.035em] [perspective:600px] lg:text-center`}
             >
               <span className='block text-[0.5em] lg:-translate-x-[18%]'>
                 <KineticText text={a} gradient manual />

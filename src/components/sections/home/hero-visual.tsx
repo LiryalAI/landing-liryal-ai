@@ -120,7 +120,7 @@ export function HeroVisual() {
   const t = useT().home.hero.visual;
 
   return (
-    <div className='relative mx-auto aspect-[1.1] w-full max-w-[680px] select-none'>
+    <div className='hero-visual relative mx-auto aspect-[1.1] w-full max-w-[680px] select-none'>
       {/* Retícula de puntos */}
       <div aria-hidden className='hero-dots absolute top-[18%] right-[2%] h-[40%] w-[30%]' />
       <div aria-hidden className='hero-dots absolute bottom-[10%] left-[4%] h-[28%] w-[26%]' />
@@ -184,7 +184,7 @@ export function HeroVisual() {
               />
             )}
           </div>
-          <p className='px-2 pt-2 pb-1 font-mono text-[10px] tracking-[0.12em] uppercase hero-chip-label'>{t.xrayTag}</p>
+          <p className='truncate px-1.5 pt-2 pb-1 font-mono text-[9px] tracking-[0.04em] whitespace-nowrap uppercase hero-chip-label sm:px-2 sm:text-[10px] sm:tracking-[0.12em]'>{t.xrayTag}</p>
         </div>
       </Panel>
 

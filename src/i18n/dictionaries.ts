@@ -57,7 +57,7 @@ const es = {
       ],
       visual: {
         xray: "Radiografía de tórax con regiones marcadas por la IA",
-        xrayTag: "Rx tórax · PA",
+        xrayTag: "Rx tórax",
         doctor: "Radióloga revisando un estudio",
         heatmap: "Mapa de atención ViT sobre radiografía",
         monitor: "Radiografía de tórax en la estación de trabajo",
@@ -328,7 +328,7 @@ const en: Dictionary = {
       ],
       visual: {
         xray: "Chest X-ray with AI-highlighted regions",
-        xrayTag: "Chest X-ray · PA",
+        xrayTag: "X-ray",
         doctor: "Radiologist reviewing a study",
         heatmap: "ViT attention map over an X-ray",
         monitor: "Chest X-ray on the workstation",

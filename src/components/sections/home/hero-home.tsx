@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import {
   motion,
   useReducedMotion,
@@ -22,13 +22,31 @@ const EASE = [0.2, 0, 0, 1] as const;
 
 type Word = { t: string; b?: boolean; blue?: boolean };
 
+const DESKTOP = '(min-width: 1024px)';
+
+/** true en escritorio (texto e imagen lado a lado). */
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(DESKTOP);
+      mq.addEventListener('change', cb);
+      return () => mq.removeEventListener('change', cb);
+    },
+    () => window.matchMedia(DESKTOP).matches,
+    () => false,
+  );
+}
+
 export function HeroHome() {
   const t = useT().home.hero;
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  // El parallax solo en escritorio: en móvil texto e imagen van apilados y se taparían.
+  const still = reduce || !useIsDesktop();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const yBack = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
-  const yText = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 80]);
+  const yBack = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -60]);
+  const yText = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : 80]);
+  const fadeText = useTransform(scrollYProgress, [0, 0.8], [1, still ? 1 : 0]);
   const fadeOut = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0]);
 
   const fade = (delay: number) =>
@@ -82,7 +100,7 @@ export function HeroHome() {
         size='wide'
         className='relative grid min-h-[calc(100svh-4rem)] items-center gap-14 py-16 lg:grid-cols-[1fr_1.05fr] lg:py-20'
       >
-        <motion.div style={{ y: yText, opacity: fadeOut }}>
+        <motion.div style={{ y: yText, opacity: fadeText }}>
           <h1 className='font-display text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl xl:text-[54px]'>
             <span className='block lg:whitespace-nowrap'>{renderWords(t.line1)}</span>
             <span className='mt-1 block'>{renderWords(t.line2)}</span>
