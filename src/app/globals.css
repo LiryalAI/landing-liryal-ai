@@ -385,6 +385,82 @@ html.lenis body {
   transform-origin: left;
 }
 
+/* ===== Punto de vista (estilo qure.ai) ===== */
+.pov {
+  --kt-from: #6cc4ff;
+  --kt-to: #ffffff;
+}
+.tone-light .pov {
+  --kt-from: #e58aa8;
+  --kt-to: #1d2a8c;
+}
+.pov-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.pov-blob--a {
+  top: 8%;
+  left: -10%;
+  width: 46vw;
+  height: 34vw;
+  background: radial-gradient(closest-side, #1f6fe5, transparent);
+  animation: pov-drift-a 14s ease-in-out infinite alternate;
+}
+.pov-blob--b {
+  top: 45%;
+  right: -12%;
+  width: 40vw;
+  height: 30vw;
+  background: radial-gradient(closest-side, #6cc4ff, transparent);
+  animation: pov-drift-b 17s ease-in-out infinite alternate;
+}
+.pov-blob--c {
+  bottom: -10%;
+  left: 30%;
+  width: 34vw;
+  height: 26vw;
+  background: radial-gradient(closest-side, #ff8a7a, transparent);
+  opacity: 0.35;
+  animation: pov-drift-c 20s ease-in-out infinite alternate;
+}
+.tone-light .pov-blob--a {
+  background: radial-gradient(closest-side, #ffb3a7, transparent);
+}
+.tone-light .pov-blob--b {
+  background: radial-gradient(closest-side, #c9d8ff, transparent);
+}
+.tone-light .pov-blob--c {
+  background: radial-gradient(closest-side, #ff7869, transparent);
+}
+.pov-sweep {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 120 105 / 0.6), rgb(255 179 167 / 0.28) 45%, transparent 72%);
+  filter: blur(50px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+@keyframes pov-drift-a {
+  to { transform: translate3d(8vw, 4vw, 0) scale(1.1); }
+}
+@keyframes pov-drift-b {
+  to { transform: translate3d(-10vw, -3vw, 0) scale(0.92); }
+}
+@keyframes pov-drift-c {
+  to { transform: translate3d(6vw, -5vw, 0) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pov-blob { animation: none; }
+}
+
 /* ===== Modo claro estilo qure.ai: superficies planas y limpias ===== */
 /* Sin rejillas ni halos azules: fondo blanco liso */
 .tone-light .bg-grid-navy:not(.tone-keep, .tone-keep *),
