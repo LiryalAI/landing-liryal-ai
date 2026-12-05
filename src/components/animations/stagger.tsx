@@ -3,6 +3,7 @@
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-client";
 
+import { EASE_EMPH, STAGGER } from "@/lib/animations/motion";
 import { cn } from "@/lib/utils";
 
 type StaggerProps = {
@@ -11,7 +12,7 @@ type StaggerProps = {
   stagger?: number;
 };
 
-export function Stagger({ children, className, stagger = 0.08 }: StaggerProps) {
+export function Stagger({ children, className, stagger = STAGGER.items }: StaggerProps) {
   const reduce = useReducedMotion();
 
   if (reduce) {
@@ -51,11 +52,12 @@ export function StaggerItem({
     <m.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 18, filter: "blur(10px)" },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+          filter: "blur(0px)",
+          transition: { duration: 0.7, ease: EASE_EMPH },
         },
       }}
     >

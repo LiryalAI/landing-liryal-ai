@@ -1,3 +1,4 @@
+import { Kinetic } from "@/components/animations/kinetic";
 import Image from "next/image";
 import { Check } from "lucide-react";
 
@@ -22,8 +23,8 @@ export function AdoptionVision() {
           <p className="inline-flex rounded-full bg-[#1f6fe5]/12 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-[#6cc4ff] uppercase">
             Liryal Vision Engine
           </p>
-          <h2 className="mt-4 font-display text-3xl font-normal tracking-tight text-balance text-white sm:text-4xl">
-            Visión computarizada de grado médico e industrial
+          <h2 className="mt-4 font-display text-3xl font-light tracking-tight text-balance text-white sm:text-4xl">
+            <Kinetic>Visión computarizada de grado médico e industrial</Kinetic>
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-[#9aa8c7]">
             A diferencia de plataformas convencionales de texto, Liryal integra

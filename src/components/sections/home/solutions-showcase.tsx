@@ -1,5 +1,6 @@
 'use client';
 
+import { Kinetic } from '@/components/animations/kinetic';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -100,7 +101,7 @@ export function SolutionsShowcase() {
                   initial={reduce ? false : { opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.5, ease: [0.2, 0, 0, 1] }}
                 >
                   <Crop
                     img={current.tablet.img}
@@ -161,8 +162,9 @@ export function SolutionsShowcase() {
         {/* Lista de soluciones */}
         <div>
           <Reveal>
-            <h2 className='font-display text-4xl font-normal tracking-tight text-white sm:text-5xl'>
-              {t.title} <span className='text-gradient-logo font-normal'>{t.highlight}</span>
+            <h2 className='font-display text-4xl font-light tracking-tight text-white sm:text-5xl'>
+              <Kinetic>{t.title}</Kinetic>{' '}
+              <Kinetic wordClassName='text-gradient-logo'>{t.highlight}</Kinetic>
             </h2>
           </Reveal>
 
@@ -204,7 +206,7 @@ export function SolutionsShowcase() {
                         initial={reduce ? false : { height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
                         className='overflow-hidden text-lg text-[#c9d6f0] sm:text-xl'
                       >
                         <span className='block pb-3'>{tx(s.id).tagline}</span>

@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://liryal.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://liryal-ai.com";
 
 export const BRAND_NAME = "Liryal";
 

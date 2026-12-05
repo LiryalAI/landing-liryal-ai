@@ -2,15 +2,19 @@
 
 import { useRef } from 'react';
 
+import { Kinetic } from '@/components/animations/kinetic';
+import { MetaIn } from '@/components/animations/meta-in';
 import { Reveal } from '@/components/animations/reveal';
 import { cn } from '@/lib/utils';
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className='glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium tracking-[0.2em] text-[#9cc8ff] uppercase'>
-      <span className='size-1.5 rounded-full bg-[#6cc4ff] shadow-[0_0_10px_#6cc4ff]' />
-      {children}
-    </span>
+    <MetaIn className='text-[#9cc8ff]'>
+      <span className='glass inline-flex items-center gap-2 rounded-full px-3 py-1 font-mono text-[11px] font-normal tracking-[0.18em] uppercase'>
+        <span className='size-1.5 rounded-full bg-[#6cc4ff] shadow-[0_0_10px_#6cc4ff]' />
+        {children}
+      </span>
+    </MetaIn>
   );
 }
 
@@ -43,8 +47,11 @@ export function SectionHeader({
     >
       <div className={cn(align === 'center' ? '' : 'max-w-2xl')}>
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h2 className='mt-5 font-display text-4xl font-normal tracking-tight text-white text-balance sm:text-5xl'>
-          {title} {highlight && <span className='text-gradient-logo font-normal'>{highlight}</span>}
+        <h2 className='mt-5 font-display text-4xl font-light tracking-tight text-white text-balance sm:text-5xl'>
+          <Kinetic>{title}</Kinetic>{' '}
+          {highlight && (
+            <Kinetic wordClassName='text-gradient-logo'>{highlight}</Kinetic>
+          )}
         </h2>
         {description && (
           <p className='mt-5 text-lg font-light leading-relaxed text-[#9aa8c7]'>{description}</p>

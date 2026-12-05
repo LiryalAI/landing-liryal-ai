@@ -8,12 +8,17 @@ import { Impact } from "@/components/sections/home/impact";
 import { Platform } from "@/components/sections/home/platform";
 import { ValueLines } from "@/components/sections/home/value-lines";
 import { DeepAi } from "@/components/sections/home/deep-ai";
+import { PointOfView } from "@/components/sections/home/point-of-view";
+import { Evidence } from "@/components/sections/home/evidence";
 import { TrustBar } from "@/components/sections/home/trust-bar";
 import { CaseStudies } from "@/components/sections/home/case-studies";
 import { Testimonials } from "@/components/sections/home/testimonials";
 import { Faq } from "@/components/sections/home/faq";
 import { CtaFinal } from "@/components/sections/home/cta-final";
+import { JsonLd } from "@/components/seo/json-ld";
+import { FAQ_ITEMS } from "@/content/faq";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { faqJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Consultora de software",
@@ -25,6 +30,7 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <div className="bg-navy overflow-x-clip text-white">
+      <JsonLd data={faqJsonLd(FAQ_ITEMS)} />
       <ScrollProgress />
       <HeroHome />
       <QuickLinks />
@@ -33,6 +39,8 @@ export default function HomePage() {
       <Platform />
       <ValueLines />
       <DeepAi />
+      <PointOfView />
+      <Evidence />
       <TrustBar />
       <CaseStudies />
       <Testimonials />

@@ -1,21 +1,24 @@
 'use client';
 
-import { BellRing, Stethoscope } from 'lucide-react';
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'motion/react';
+import { BellRing, FileCheck2 } from 'lucide-react';
 
 import { LogoOrbit, NetworkGlobe } from '@/components/effects/network-globe';
 import { useT } from '@/i18n/use-locale';
 
 import { Crop, GRADCAM_HEATMAP, GRADCAM_OVERLAY } from './image-crop';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EMPH = [0.2, 0, 0, 1] as const;
+const GLIDE = [0.45, 0, 0.15, 1] as const;
 
-function Float({
+/** Aparece con blur-up y luego flota. */
+function Panel({
   children,
   className,
   delay = 0,
-  amp = 10,
-  dur = 6,
+  amp = 6,
+  dur = 7,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -27,14 +30,14 @@ function Float({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 30, scale: 0.96 }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: [0, -amp, 0] }}
+      initial={reduce ? false : { opacity: 0, y: 18, filter: 'blur(10px)' }}
+      animate={reduce ? { opacity: 1 } : { opacity: 1, filter: 'blur(0px)', y: [0, -amp, 0] }}
       transition={
         reduce
           ? undefined
           : {
-              opacity: { duration: 0.8, delay, ease: EASE },
-              scale: { duration: 0.8, delay, ease: EASE },
+              opacity: { duration: 0.8, delay, ease: EMPH },
+              filter: { duration: 0.8, delay, ease: EMPH },
               y: { duration: dur, delay: delay + 0.8, repeat: Infinity, ease: 'easeInOut' },
             }
       }
@@ -44,137 +47,184 @@ function Float({
   );
 }
 
-/** Trazo fino que se dibuja al entrar. */
-function Line({ d, delay = 0 }: { d: string; delay?: number }) {
+/** Línea guía que se dibuja, con nodo pulsante en su origen. */
+function Lead({ d, from, delay }: { d: string; from: [number, number]; delay: number }) {
   const reduce = useReducedMotion();
   return (
-    <motion.path
-      d={d}
-      fill='none'
-      stroke='currentColor'
-      strokeWidth={1}
-      vectorEffect='non-scaling-stroke'
-      initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-      animate={{ pathLength: 1, opacity: 1 }}
-      transition={{ duration: 1.4, delay, ease: EASE }}
-    />
+    <g>
+      <motion.path
+        d={d}
+        className='hero-lead'
+        initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 1 }}
+        transition={{ duration: 0.9, delay, ease: GLIDE }}
+      />
+      <motion.circle
+        cx={from[0]}
+        cy={from[1]}
+        r={4}
+        className='hero-node'
+        initial={reduce ? false : { scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.35, delay, ease: EMPH }}
+      />
+      {!reduce && (
+        <motion.circle
+          cx={from[0]}
+          cy={from[1]}
+          r={4}
+          className='hero-node-pulse'
+          initial={{ scale: 1, opacity: 0 }}
+          animate={{ scale: [1, 3.2], opacity: [0.7, 0] }}
+          transition={{ duration: 1.8, delay: delay + 0.4, repeat: Infinity, ease: 'easeOut' }}
+        />
+      )}
+    </g>
   );
 }
 
+/** Etiqueta de detector: punto de color, nombre en DM Mono y puntuación con barra. */
+function Detector({ label, value, tone, delay }: { label: string; value: number; tone: 'coral' | 'blue'; delay: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <div className='hero-chip rounded-2xl px-3.5 py-3'>
+      <div className='flex items-center justify-between gap-3'>
+        <span className='flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase hero-chip-label'>
+          <span className={tone === 'coral' ? 'size-1.5 rounded-full bg-[#ff5a4a]' : 'size-1.5 rounded-full bg-[#1f6fe5]'} />
+          {label}
+        </span>
+        <span className='font-mono text-xs hero-chip-value'>{value.toFixed(2)}</span>
+      </div>
+      <div className='mt-2 h-1 overflow-hidden rounded-full bg-[#9cc8ff]/20'>
+        <motion.div
+          className={
+            'h-full rounded-full ' +
+            (tone === 'coral' ? 'bg-gradient-to-r from-[#ff8a7a] to-[#ff5a4a]' : 'bg-gradient-to-r from-[#6cc4ff] to-[#1f6fe5]')
+          }
+          initial={reduce ? false : { width: '0%' }}
+          animate={{ width: `${value * 100}%` }}
+          transition={{ duration: 1.2, delay: delay + 0.4, ease: GLIDE }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Hero estilo qure.ai: la persona delante del planeta de red y, alrededor,
+ * etiquetas de los detectores de la IA conectadas por líneas que se dibujan.
+ * Coordenadas del SVG: 600 × 545 (mismo aspecto que el contenedor).
+ */
 export function HeroVisual() {
   const reduce = useReducedMotion();
   const t = useT().home.hero.visual;
 
   return (
-    <div className='relative mx-auto aspect-square w-full max-w-[600px] select-none'>
-      {/* Líneas guía al estilo de visor clínico */}
-      <svg aria-hidden viewBox='0 0 600 600' className='absolute inset-0 size-full text-[#9cc8ff]/25'>
-        <Line d='M 30 300 V 590' delay={0.2} />
-        <Line d='M 250 120 V 590' delay={0.3} />
-        <Line d='M 30 590 H 250' delay={0.4} />
-        <circle cx='398' cy='210' r='245' fill='none' stroke='currentColor' strokeOpacity={0.5} />
-        <circle cx='398' cy='210' r='290' fill='none' stroke='currentColor' strokeOpacity={0.3} />
-        {/* mira alrededor del mapa de calor */}
-        <g className='text-[#9cc8ff]/50'>
-          <Line d='M 196 440 A 108 108 0 0 1 330 366' delay={0.6} />
-          <Line d='M 372 392 A 108 108 0 0 1 340 571' delay={0.7} />
-          <Line d='M 290 578 A 108 108 0 0 1 193 488' delay={0.8} />
-          <circle cx='300' cy='470' r='128' fill='none' stroke='currentColor' strokeOpacity={0.5} strokeDasharray='2 6' />
-          <Line d='M 300 336 V 352' delay={0.9} />
-          <Line d='M 166 470 H 182' delay={0.9} />
-          <Line d='M 418 470 H 434' delay={0.9} />
-        </g>
-        {/* línea guía hacia la nota */}
-        <g className='text-[#6cc4ff]/80'>
-          <Line d='M 300 470 L 388 470 L 414 515 H 432' delay={1.3} />
-          <circle cx='300' cy='470' r='3' fill='#6cc4ff' />
-        </g>
-      </svg>
+    <div className='relative mx-auto aspect-[1.1] w-full max-w-[680px] select-none'>
+      {/* Retícula de puntos */}
+      <div aria-hidden className='hero-dots absolute top-[18%] right-[2%] h-[40%] w-[30%]' />
+      <div aria-hidden className='hero-dots absolute bottom-[10%] left-[4%] h-[28%] w-[26%]' />
 
-      {/* Planeta de red, como el del logo */}
-      <Float className='absolute top-[1%] right-[1%] size-[68%]' delay={0.1} amp={6} dur={9}>
-        <div className='relative size-full'>
-          <div aria-hidden className='absolute inset-[8%] rounded-full bg-[#1f6fe5]/50 blur-[60px]' />
+      {/* Planeta de red detrás de la cabeza */}
+      <motion.div
+        className='absolute top-[-6%] left-[27%] size-[60%]'
+        initial={reduce ? false : { opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
+        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+        transition={{ duration: 1.1, delay: 0.05, ease: EMPH }}
+      >
+        <motion.div
+          className='relative size-full'
+          animate={reduce ? undefined : { rotate: [0, 4, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <div aria-hidden className='absolute inset-[10%] rounded-full bg-[#1f6fe5]/35 blur-[60px]' />
           <NetworkGlobe className='relative' />
           <LogoOrbit className='logo-orbit absolute -inset-[7%] size-[114%] drop-shadow-[0_0_18px_rgb(255_255_255/0.45)]' />
-        </div>
-      </Float>
+        </motion.div>
+      </motion.div>
 
-      {/* Contorno de teléfono con la radiografía original */}
-      <Float className='absolute top-[6%] left-[5%] w-[36%]' delay={0.35} amp={8} dur={7}>
-        <div className='relative aspect-[9/17] rounded-[2.2rem] border border-[#9cc8ff]/30 bg-[#02050c]/30 backdrop-blur-[2px]'>
-          <div className='absolute top-0 left-1/2 h-4 w-1/3 -translate-x-1/2 rounded-b-xl border border-t-0 border-[#9cc8ff]/30' />
-          <div className='tone-keep absolute inset-x-[7%] top-[12%] overflow-hidden rounded-xl border border-white/20 bg-black shadow-[0_20px_50px_-10px_rgb(31_111_229/0.6)]'>
-            <div className='relative aspect-[4/5]'>
-              <Crop
-                img={GRADCAM_OVERLAY}
-                x0={30}
-                y0={0}
-                x1={390}
-                y1={392}
-                label={t.overlay}
-                className='absolute inset-0'
-              />
+      {/* Persona */}
+      <motion.div
+        className='hero-person absolute bottom-0 left-[24%] w-[56%]'
+        initial={reduce ? false : { opacity: 0, y: 40, filter: 'blur(12px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        transition={{ duration: 1.1, delay: 0.25, ease: EMPH }}
+      >
+        <Image
+          src='/products/persona-hero.webp'
+          alt={t.patient}
+          width={1000}
+          height={1068}
+          priority
+          sizes='(min-width: 1024px) 380px, 55vw'
+          className='h-auto w-full'
+        />
+      </motion.div>
+
+      {/* Líneas desde el tórax hacia cada etiqueta */}
+      <svg aria-hidden viewBox='0 0 600 545' className='pointer-events-none absolute inset-0 z-[5] size-full overflow-visible'>
+        <Lead from={[262, 420]} d='M 262 420 H 200 L 176 380 H 150' delay={1.0} />
+        <Lead from={[350, 395]} d='M 350 395 L 392 300 H 440' delay={1.25} />
+        <Lead from={[372, 455]} d='M 372 455 H 430 L 452 432' delay={1.5} />
+        <Lead from={[300, 470]} d='M 300 470 V 505 H 150' delay={1.75} />
+      </svg>
+
+      {/* Radiografía con mapa de la IA */}
+      <Panel className='absolute top-[6%] left-0 z-10 w-[27%]' delay={0.6} amp={7} dur={8}>
+        <div className='hero-chip overflow-hidden rounded-2xl p-1.5'>
+          <div className='tone-keep relative aspect-[4/5] overflow-hidden rounded-xl bg-black'>
+            <Crop img={GRADCAM_OVERLAY} x0={30} y0={0} x1={390} y1={392} label={t.overlay} className='absolute inset-0' />
+            {!reduce && (
               <motion.span
                 aria-hidden
-                className='absolute inset-x-0 h-14 bg-[linear-gradient(180deg,transparent,rgb(108_196_255/0.45),transparent)]'
+                className='absolute inset-x-0 h-10 bg-[linear-gradient(180deg,transparent,rgb(108_196_255/0.55),transparent)]'
                 initial={{ top: '-20%' }}
-                animate={reduce ? undefined : { top: ['-20%', '105%'] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: 'linear', repeatDelay: 0.6 }}
+                animate={{ top: ['-20%', '105%'] }}
+                transition={{ duration: 2.6, repeat: Infinity, ease: 'linear', repeatDelay: 0.8 }}
               />
-              <div className='absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-2'>
-                <p className='font-mono text-[9px] tracking-wider text-[#9cc8ff] uppercase'>{t.xrayTag}</p>
-              </div>
-            </div>
+            )}
           </div>
+          <p className='px-2 pt-2 pb-1 font-mono text-[10px] tracking-[0.12em] uppercase hero-chip-label'>{t.xrayTag}</p>
         </div>
-      </Float>
+      </Panel>
 
-      {/* Alerta flotante */}
-      <Float className='absolute top-[52%] left-0 z-10 w-[44%]' delay={0.9} amp={5} dur={5}>
-        <div className='glass border-gradient flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_20px_50px_-15px_rgb(31_111_229/0.7)]'>
-          <span className='relative flex size-8 shrink-0 items-center justify-center rounded-full bg-[#1f6fe5]/25 text-[#6cc4ff]'>
-            <span className='absolute inset-0 animate-ping rounded-full bg-[#6cc4ff]/25 motion-reduce:animate-none' />
-            <BellRing className='size-4' aria-hidden />
+      {/* Píldora de triaje */}
+      <Panel className='absolute top-[62%] left-[-2%] z-10' delay={1.1} amp={4} dur={6}>
+        <div className='hero-chip flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-1.5'>
+          <span className='relative flex size-7 items-center justify-center rounded-full bg-[#ff5a4a] text-white'>
+            {!reduce && <span className='absolute inset-0 animate-ping rounded-full bg-[#ff5a4a]/40' />}
+            <BellRing className='relative size-3.5' aria-hidden />
           </span>
-          <p className='text-[12px] leading-tight text-[#cfe1ff]'>
-            {t.alert}
-            <span className='block text-[11px] text-[#8794b3]'>{t.alertSub}</span>
-          </p>
+          <span className='leading-tight'>
+            <span className='block font-mono text-[10px] tracking-[0.12em] uppercase hero-chip-label'>{t.triage}</span>
+            <span className='block text-[12px] hero-chip-value'>{t.alert}</span>
+          </span>
         </div>
-      </Float>
+      </Panel>
 
-      {/* Mapa de calor Grad-CAM en círculo, centrado en la mira (300,470 del viewBox) */}
-      <motion.div
-        className='absolute top-[78.33%] left-1/2 size-[29%] -translate-x-1/2 -translate-y-1/2'
-        initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-      >
-        <div className='size-full overflow-hidden rounded-full p-1.5 ring-1 ring-[#9cc8ff]/40'>
-          <div className='size-full overflow-hidden rounded-full shadow-[0_0_50px_-5px_rgb(108_196_255/0.6)]'>
+      {/* Detectores a la derecha */}
+      <Panel className='absolute top-[44%] right-[-1%] z-10 w-[27%]' delay={1.35} amp={5} dur={7}>
+        <Detector label={t.nodule} value={0.87} tone='coral' delay={1.35} />
+      </Panel>
+      <Panel className='absolute top-[70%] right-[2%] z-10 w-[25%]' delay={1.6} amp={5} dur={8}>
+        <Detector label={t.tb} value={0.92} tone='blue' delay={1.6} />
+      </Panel>
+
+      {/* Mapa de calor + informe listo */}
+      <Panel className='absolute top-[2%] right-[4%] z-10 w-[17%]' delay={0.85} amp={6} dur={9}>
+        <div className='hero-chip rounded-full p-1'>
+          <div className='tone-keep aspect-square overflow-hidden rounded-full'>
             <Crop img={GRADCAM_HEATMAP} x0={40} y0={30} x1={392} y1={382} label={t.heatmap} className='size-full' />
           </div>
         </div>
-      </motion.div>
-
-      {/* Nota de acción recomendada */}
-      <motion.div
-        className='absolute right-0 bottom-[7%] w-[28%]'
-        initial={reduce ? false : { opacity: 0, x: 16 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.7, delay: 1.8, ease: EASE }}
-      >
-        <div className='flex items-start gap-2.5'>
-          <span className='flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#3b8cff] to-[#1f6fe5] text-white shadow-[0_0_20px_-2px_rgb(59_140_255/0.9)]'>
-            <Stethoscope className='size-3.5' aria-hidden />
-          </span>
-          <p className='text-[11px] leading-snug text-[#9aa8c7]'>
-            <span className='block font-semibold text-[#cfe1ff]'>{t.action}:</span>
-            {t.actionText}
-          </p>
+      </Panel>
+      <Panel className='absolute bottom-[3%] left-[6%] z-10' delay={1.9} amp={3} dur={6}>
+        <div className='hero-chip flex items-center gap-2 rounded-full px-3 py-1.5'>
+          <FileCheck2 className='size-3.5 text-[#1f6fe5]' aria-hidden />
+          <span className='font-mono text-[10px] tracking-[0.12em] uppercase hero-chip-label'>{t.report}</span>
+          <span className='font-mono text-[10px] hero-chip-value'>· 12 s</span>
         </div>
-      </motion.div>
+      </Panel>
     </div>
   );
 }

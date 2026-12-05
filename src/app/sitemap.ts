@@ -7,6 +7,7 @@ const routes = [
   "/servicios/desarrollo-de-software-a-medida",
   "/servicios/ia-y-automatizacion",
   "/productos/reconocimiento-tuberculosis",
+  "/productos/deteccion-cancer-pulmon",
   "/productos/reconocimiento-anemia",
   "/productos/ai-adoption-platform",
   "/nosotros",
@@ -15,9 +16,11 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Actualiza esta fecha cuando cambie el contenido del sitio.
+  const lastModified = "2026-12-05";
   return routes.map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: "2026-01-01",
+    lastModified,
     changeFrequency: path === "" ? "weekly" : "monthly",
     priority: path === "" ? 1 : 0.8,
   }));

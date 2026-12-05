@@ -20,7 +20,7 @@ export function HeroAi() {
             <Eyebrow dark className="mb-4">
               IA y Automatización
             </Eyebrow>
-            <h1 className="font-display text-4xl font-normal tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-light tracking-tight text-ink-on-dark sm:text-5xl md:text-6xl">
               <SplitText as="span" mode="words">
                 IA en producción.
               </SplitText>{" "}

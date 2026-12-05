@@ -104,14 +104,14 @@ export function NavMobile() {
 
               <Link
                 href={NAV.about.href}
-                className="border-b border-white/10 py-4 text-lg font-semibold text-ink-on-dark"
+                className="border-b border-white/10 py-4 font-mono text-base font-normal tracking-[0.06em] uppercase text-ink-on-dark"
                 onClick={() => setOpen(false)}
               >
                 {NAV.about.label}
               </Link>
               <Link
                 href={NAV.blog.href}
-                className="border-b border-white/10 py-4 text-lg font-semibold text-ink-on-dark"
+                className="border-b border-white/10 py-4 font-mono text-base font-normal tracking-[0.06em] uppercase text-ink-on-dark"
                 onClick={() => setOpen(false)}
               >
                 {NAV.blog.label}
@@ -157,7 +157,7 @@ function AccordionSection({
     <div className="border-b border-white/10">
       <button
         type="button"
-        className="flex w-full items-center justify-between py-4 text-lg font-semibold text-ink-on-dark"
+        className="flex w-full items-center justify-between py-4 font-mono text-base font-normal tracking-[0.06em] uppercase text-ink-on-dark"
         onClick={onToggle}
         aria-expanded={expanded}
       >

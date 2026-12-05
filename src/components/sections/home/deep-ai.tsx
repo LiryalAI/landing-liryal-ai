@@ -88,13 +88,13 @@ export function DeepAi() {
                 <div className='tone-keep border-gradient relative overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#1f6fe5_0%,#0f3f9e_45%,#050b1a_100%)] p-8 shadow-[0_40px_90px_-30px_rgb(31_111_229/0.7)] md:p-14'>
                   <div aria-hidden className='bg-grid-navy absolute inset-0 opacity-70' />
                   <div aria-hidden className='absolute -top-32 -right-20 size-96 rounded-full bg-[#6cc4ff]/30 blur-[100px]' />
-                  <h3 className='relative max-w-xl font-display text-3xl font-normal text-white md:text-4xl'>
+                  <h3 className='relative max-w-xl font-display text-3xl font-light text-white md:text-4xl'>
                     {t.validationTitle}
                   </h3>
                   <dl className='relative mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4'>
                     {t.validation.map((v) => (
                       <div key={v.label} className='border-l border-white/20 pl-5'>
-                        <dt className='font-display text-4xl font-normal text-white md:text-5xl'>{v.value}</dt>
+                        <dt className='font-display text-4xl font-light text-white md:text-5xl'>{v.value}</dt>
                         <dd className='mt-2 text-sm text-[#cfe1ff]'>{v.label}</dd>
                       </div>
                     ))}
@@ -111,7 +111,7 @@ export function DeepAi() {
                         <span className='flex size-12 items-center justify-center rounded-xl bg-[#1f6fe5]/15 text-[#6cc4ff] ring-1 ring-[#6cc4ff]/30'>
                           <Icon className='size-5' aria-hidden />
                         </span>
-                        <h3 className='mt-6 font-display text-xl font-normal text-white'>{t.capabilities[i]?.title ?? c.title}</h3>
+                        <h3 className='mt-6 font-display text-xl font-light text-white'>{t.capabilities[i]?.title ?? c.title}</h3>
                         <p className='mt-2 text-sm text-[#9aa8c7]'>{t.capabilities[i]?.desc ?? c.desc}</p>
                       </GlowCard>
                     );
@@ -124,8 +124,8 @@ export function DeepAi() {
                   {STEPS.map((s, i) => (
                     <li key={s.num}>
                       <GlowCard className='p-6'>
-                        <span className='text-gradient-logo font-display text-4xl font-normal'>{s.num}</span>
-                        <h3 className='mt-6 font-display text-xl font-normal text-white'>{t.steps[i]?.title ?? s.title}</h3>
+                        <span className='text-gradient-logo font-display text-4xl font-light'>{s.num}</span>
+                        <h3 className='mt-6 font-display text-xl font-light text-white'>{t.steps[i]?.title ?? s.title}</h3>
                         <p className='mt-2 text-sm text-[#9aa8c7]'>{t.steps[i]?.desc ?? s.desc}</p>
                       </GlowCard>
                     </li>
@@ -137,7 +137,7 @@ export function DeepAi() {
         </div>
 
         <Reveal className='mt-20 grid gap-10 border-t border-[#9cc8ff]/10 pt-14 md:grid-cols-2'>
-          <h3 className='font-display text-3xl font-normal text-white md:text-4xl'>
+          <h3 className='font-display text-3xl font-light text-white md:text-4xl'>
             {t.taglineA}{' '}
             <span className='text-gradient-logo'>{t.taglineB}</span>
           </h3>
@@ -150,7 +150,7 @@ export function DeepAi() {
                 <Link
                   key={a.label}
                   href={a.href}
-                  className='rounded-full border border-[#6cc4ff]/40 px-5 py-2 text-xs font-medium tracking-[0.16em] text-[#b9d8ff] uppercase transition-all hover:border-transparent hover:bg-[#1f6fe5] hover:text-white hover:shadow-[0_8px_24px_-6px_rgb(31_111_229/0.8)]'
+                  className='font-mono rounded-full border border-[#6cc4ff]/40 px-5 py-2 text-xs font-medium tracking-[0.16em] text-[#b9d8ff] uppercase transition-all hover:border-transparent hover:bg-[#1f6fe5] hover:text-white hover:shadow-[0_8px_24px_-6px_rgb(31_111_229/0.8)]'
                 >
                   {t.areas[i] ?? a.label}
                 </Link>

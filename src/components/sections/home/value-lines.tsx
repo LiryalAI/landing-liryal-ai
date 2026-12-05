@@ -63,7 +63,7 @@ export function ValueLines() {
                   <Icon className='size-6 text-[#6cc4ff]' strokeWidth={1.5} aria-hidden />
                 </span>
                 <p className='mt-6 font-mono text-xs tracking-[0.2em] text-[#6cc4ff]'>{l.num}</p>
-                <h3 className='mt-2 font-display text-2xl font-normal text-white'>{t.lines[i]?.title ?? l.title}</h3>
+                <h3 className='mt-2 font-display text-2xl font-light text-white'>{t.lines[i]?.title ?? l.title}</h3>
                 <p className='mt-3 font-medium text-[#d6e6ff]'>{t.lines[i]?.lead ?? l.lead}</p>
                 <p className='mx-auto mt-2 max-w-xs text-sm leading-relaxed text-[#9aa8c7]'>{t.lines[i]?.desc ?? l.desc}</p>
               </Reveal>

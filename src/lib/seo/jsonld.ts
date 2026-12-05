@@ -1,15 +1,32 @@
-import { BRAND_NAME, SITE_URL } from "./constants";
+import { BRAND_NAME, DEFAULT_DESCRIPTION, SITE_URL } from "./constants";
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: BRAND_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/liryal-logo.png`,
     description:
       "Consultora de software: desarrollo a medida, IA y automatización, productos SaaS.",
     sameAs: [] as string[],
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: SITE_URL,
+    name: BRAND_NAME,
+    description: DEFAULT_DESCRIPTION,
+    inLanguage: "es",
+    publisher: { "@id": ORG_ID },
   };
 }
 
@@ -27,12 +44,47 @@ export function serviceJsonLd({
     "@type": "Service",
     name,
     description,
-    provider: {
-      "@type": "Organization",
-      name: BRAND_NAME,
-      url: SITE_URL,
-    },
+    serviceType: name,
+    provider: { "@id": ORG_ID, "@type": "Organization", name: BRAND_NAME, url: SITE_URL },
     url: `${SITE_URL}${url}`,
+  };
+}
+
+export function softwareProductJsonLd({
+  name,
+  description,
+  url,
+  category,
+  image,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  category: string;
+  image?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    description,
+    applicationCategory: category,
+    operatingSystem: "Web",
+    url: `${SITE_URL}${url}`,
+    ...(image ? { image: `${SITE_URL}${image}` } : {}),
+    publisher: { "@id": ORG_ID, "@type": "Organization", name: BRAND_NAME, url: SITE_URL },
+  };
+}
+
+export function faqJsonLd(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }
 

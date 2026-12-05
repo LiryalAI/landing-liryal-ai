@@ -1,5 +1,6 @@
 'use client';
 
+import { Kinetic } from '@/components/animations/kinetic';
 import { ArrowUpRight } from 'lucide-react';
 
 import { Magnetic } from '@/components/animations/magnetic';
@@ -19,15 +20,17 @@ export function CtaFinal() {
             <ParticleWave className='opacity-60' />
             <div aria-hidden className='bg-grid-navy absolute inset-0' />
             <div className='relative'>
-              <h2 className='mx-auto max-w-3xl font-display text-4xl font-normal tracking-tight text-white sm:text-5xl md:text-6xl'>
-                {t.titleA} <span className='text-gradient-logo font-normal'>{t.highlight}</span>{t.titleB}
+              <h2 className='mx-auto max-w-3xl font-display text-4xl font-light tracking-tight text-white sm:text-5xl md:text-6xl'>
+                <Kinetic>{t.titleA}</Kinetic>{' '}
+                <Kinetic wordClassName='text-gradient-logo'>{t.highlight}</Kinetic>
+                <Kinetic>{t.titleB}</Kinetic>
               </h2>
               <p className='mx-auto mt-6 max-w-lg text-lg font-light text-[#b9c6e4]'>
                 {t.description}
               </p>
               <div className='mt-10 flex flex-wrap justify-center gap-4'>
                 <Magnetic>
-                  <Button href='/contacto' size='lg' className='group tracking-[0.14em] uppercase'>
+                  <Button href='/contacto' size='lg' className='font-mono group tracking-[0.14em] uppercase'>
                     {t.primary}
                     <ArrowUpRight
                       className='size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5'

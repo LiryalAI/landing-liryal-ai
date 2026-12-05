@@ -55,7 +55,7 @@ export function CaseStudies() {
                         <div className='bg-grid-navy absolute inset-0' />
                         <div className='absolute -right-10 -bottom-10 size-40 rounded-full border border-white/15' />
                         <div className='absolute -right-4 -bottom-4 size-24 rounded-full border border-white/20' />
-                        <span className='text-gradient-logo absolute inset-0 flex items-center justify-center font-display text-3xl font-normal'>
+                        <span className='text-gradient-logo absolute inset-0 flex items-center justify-center font-display text-3xl font-light'>
                           {tx?.metric}
                         </span>
                       </>
@@ -69,7 +69,7 @@ export function CaseStudies() {
 
                   {/* Título + flecha */}
                   <div className='mt-5 flex items-start justify-between gap-4'>
-                    <h3 className='font-display text-xl leading-snug font-normal text-white'>
+                    <h3 className='font-display text-xl leading-snug font-light text-white'>
                       {tx?.title ?? study.title}
                     </h3>
                     <span

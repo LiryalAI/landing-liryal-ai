@@ -1,34 +1,48 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Mono, DM_Sans } from "next/font/google";
 
-import { organizationJsonLd } from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { localeInitScript } from "@/i18n/config";
 import { themeInitScript } from "@/lib/theme";
 import { BRAND_NAME, DEFAULT_DESCRIPTION, SITE_URL } from "@/lib/seo/constants";
 
 import "./globals.css";
 
-const geistSans = Geist({
+/**
+ * Tipografía estilo qure.ai:
+ * - Texto: DM Sans.
+ * - Etiquetas y datos: DM Mono.
+ * - Titulares: qure.ai usa "Aether Neue" (fuente comercial, requiere licencia).
+ *   Usamos DM Sans ligera con tracking cerrado como sustituto libre; si compráis
+ *   la licencia, cambiad `display` por `next/font/local` con los .woff2.
+ */
+const sans = DM_Sans({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const mono = DM_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  weight: ["300", "400", "500"],
   display: "swap",
 });
 
-const display = Plus_Jakarta_Sans({
-  weight: ["300", "400", "500", "600", "700"],
+const display = DM_Sans({
   variable: "--font-display-family",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#02050c",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#02050c" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -38,6 +52,34 @@ export const metadata: Metadata = {
     template: `%s — ${BRAND_NAME}`,
   },
   description: DEFAULT_DESCRIPTION,
+  applicationName: BRAND_NAME,
+  keywords: [
+    "consultora de software",
+    "desarrollo de software a medida",
+    "inteligencia artificial para empresas",
+    "automatización con IA",
+    "agentes de IA",
+    "diagnóstico asistido por IA",
+    "Liryal",
+  ],
+  authors: [{ name: BRAND_NAME, url: SITE_URL }],
+  creator: BRAND_NAME,
+  publisher: BRAND_NAME,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Código de Google Search Console (Configuración → Verificación → etiqueta HTML).
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   openGraph: {
     type: "website",
     locale: "es_ES",
@@ -50,22 +92,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = organizationJsonLd();
-
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full`}
+      className={`tone-light ${sans.variable} ${mono.variable} ${display.variable} h-full`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript + localeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         {children}
       </body>
     </html>

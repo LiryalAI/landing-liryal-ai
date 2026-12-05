@@ -7,7 +7,8 @@ import { BeforeAfter } from "@/components/sections/ia-automatizacion/before-afte
 import { AiTimeline } from "@/components/sections/ia-automatizacion/timeline";
 import { AiCta } from "@/components/sections/ia-automatizacion/cta";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { serviceJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = buildMetadata({
   title: "IA y Automatización",
@@ -26,9 +27,14 @@ export default function IaAutomatizacionPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbJsonLd([
+            { name: "Inicio", path: "/" },
+            { name: "IA y Automatización", path: "/servicios/ia-y-automatizacion" },
+          ]),
+        ]}
       />
       <HeroAi />
       <UseCases />

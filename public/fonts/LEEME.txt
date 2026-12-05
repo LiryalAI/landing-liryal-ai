@@ -1,0 +1,5 @@
+Coloca aquí los archivos de Aether Neue (licencia web comprada a Sryga):
+  AetherNeue-Light.woff2    (peso 300 — titulares)
+  AetherNeue-Regular.woff2  (peso 400)
+  AetherNeue-Medium.woff2   (peso 500 — negritas)
+Si el paquete trae .otf/.ttf, conviértelos a .woff2 (o pásamelos y lo hago).

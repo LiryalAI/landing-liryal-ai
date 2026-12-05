@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import {
   motion,
   useReducedMotion,
@@ -9,6 +8,7 @@ import {
   useTransform,
 } from 'motion/react';
 
+import { CtaPill } from '@/components/ui/cta-pill';
 import { Magnetic } from '@/components/animations/magnetic';
 import { ParticleWave } from '@/components/effects/particle-wave';
 
@@ -18,7 +18,7 @@ import { HeroVisual } from './hero-visual';
 import { Button } from '@/components/ui/button';
 import { Container } from '@/components/ui/container';
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = [0.2, 0, 0, 1] as const;
 
 type Word = { t: string; b?: boolean; blue?: boolean };
 
@@ -68,7 +68,9 @@ export function HeroHome() {
       ref={ref}
       className='bg-navy relative overflow-hidden pt-16 text-ink'
     >
-      <ParticleWave />
+      <div className='dark-only'>
+        <ParticleWave />
+      </div>
       <div aria-hidden className='bg-grid-navy pointer-events-none absolute inset-0 opacity-60' />
       <div aria-hidden className='pointer-events-none absolute top-1/3 right-[8%] h-[520px] w-[520px] rounded-full bg-[#1f6fe5]/25 blur-[140px]' />
       <div aria-hidden className='dark-only pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#02050c]' />
@@ -81,7 +83,7 @@ export function HeroHome() {
         className='relative grid min-h-[calc(100svh-4rem)] items-center gap-14 py-16 lg:grid-cols-[1fr_1.05fr] lg:py-20'
       >
         <motion.div style={{ y: yText, opacity: fadeOut }}>
-          <h1 className='font-display text-4xl font-normal leading-[1.1] tracking-tight sm:text-5xl xl:text-[54px]'>
+          <h1 className='font-display text-4xl font-light leading-[1.1] tracking-tight sm:text-5xl xl:text-[54px]'>
             <span className='block lg:whitespace-nowrap'>{renderWords(t.line1)}</span>
             <span className='mt-1 block'>{renderWords(t.line2)}</span>
           </h1>
@@ -95,13 +97,9 @@ export function HeroHome() {
 
           <motion.div {...fade(0.85)} className='mt-10 flex flex-wrap gap-4'>
             <Magnetic>
-              <Button href='/contacto' size='lg' className='group tracking-wide uppercase'>
+              <CtaPill href='/contacto' size='lg'>
                 {t.cta}
-                <ArrowUpRight
-                  className='size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5'
-                  aria-hidden
-                />
-              </Button>
+              </CtaPill>
             </Magnetic>
             <Button href='#soluciones' variant='outline' size='lg' className='border-[#9cc8ff]/25 hover:border-[#9cc8ff]/60'>
               {t.secondary}
@@ -111,7 +109,7 @@ export function HeroHome() {
           <motion.dl {...fade(1)} className='mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-[#9cc8ff]/15 pt-8'>
             {t.stats.map((st) => (
               <div key={st.label}>
-                <dt className='font-display text-3xl font-normal text-white sm:text-4xl'>{st.value}</dt>
+                <dt className='font-display text-3xl font-light text-white sm:text-4xl'>{st.value}</dt>
                 <dd className='mt-1 text-xs leading-snug text-[#8794b3] sm:text-sm'>{st.label}</dd>
               </div>
             ))}

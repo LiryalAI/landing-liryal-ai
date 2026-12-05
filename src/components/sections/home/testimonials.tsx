@@ -42,7 +42,7 @@ export function Testimonials() {
                 exit={reduce ? undefined : { opacity: 0, y: -16, filter: 'blur(6px)' }}
                 transition={{ duration: 0.5 }}
               >
-                <p className='mt-6 font-display text-2xl leading-snug font-normal text-white md:text-3xl'>
+                <p className='mt-6 font-display text-2xl leading-snug font-light text-white md:text-3xl'>
                   {tx?.quote ?? current.quote}
                 </p>
                 <footer className='mt-8 flex items-center gap-4'>

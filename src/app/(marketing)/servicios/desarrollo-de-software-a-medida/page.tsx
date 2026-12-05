@@ -7,7 +7,8 @@ import { Workflow } from "@/components/sections/desarrollo-software/workflow";
 import { PricingModels } from "@/components/sections/desarrollo-software/pricing-models";
 import { SoftwareCta } from "@/components/sections/desarrollo-software/cta";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { serviceJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo/jsonld";
+import { JsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = buildMetadata({
   title: "Desarrollo de software a medida",
@@ -26,9 +27,14 @@ export default function DesarrolloSoftwarePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbJsonLd([
+            { name: "Inicio", path: "/" },
+            { name: "Desarrollo de software a medida", path: "/servicios/desarrollo-de-software-a-medida" },
+          ]),
+        ]}
       />
       <HeroSoftware />
       <TechStack />

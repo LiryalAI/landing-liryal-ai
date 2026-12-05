@@ -33,6 +33,10 @@ const es = {
         title: "Detección de Tuberculosis",
         desc: "Apoyo al diagnóstico médico con modelos de visión computacional.",
       },
+      "deteccion-cancer-pulmon": {
+        title: "Detección de Cáncer de Pulmón",
+        desc: "Señala nódulos sospechosos en radiografías de tórax y prioriza los casos.",
+      },
       "reconocimiento-anemia": {
         title: "Detección de Anemia",
         desc: "Análisis hematológico asistido por inteligencia artificial.",
@@ -79,7 +83,13 @@ const es = {
         action: "Acción recomendada",
         actionText: "Revisión por neumología en menos de 24 h",
         overlay: "Radiografía de tórax con mapa Grad-CAM superpuesto",
-        relevance: "Relevancia"
+        relevance: "Relevancia",
+        patient: "Paciente acompañado por la IA de Liryal",
+        triage: "Triaje IA",
+        nodule: "Nódulo pulmonar",
+        tb: "Tuberculosis",
+        report: "Informe listo",
+        score: "Puntuación",
       },
     },
     quick: {
@@ -344,6 +354,10 @@ const en: Dictionary = {
         title: "Tuberculosis Detection",
         desc: "Clinical decision support powered by computer vision models.",
       },
+      "deteccion-cancer-pulmon": {
+        title: "Lung Cancer Detection",
+        desc: "Flags suspicious nodules on chest X-rays and prioritizes cases.",
+      },
       "reconocimiento-anemia": {
         title: "Anemia Detection",
         desc: "AI-assisted hematology analysis.",
@@ -390,7 +404,13 @@ const en: Dictionary = {
         action: "Recommended action",
         actionText: "Pulmonology review within 24 h",
         overlay: "Chest X-ray with Grad-CAM overlay",
-        relevance: "Relevance"
+        relevance: "Relevance",
+        patient: "Patient supported by Liryal AI",
+        triage: "AI triage",
+        nodule: "Lung nodule",
+        tb: "Tuberculosis",
+        report: "Report ready",
+        score: "Score"
       },
     },
     quick: {

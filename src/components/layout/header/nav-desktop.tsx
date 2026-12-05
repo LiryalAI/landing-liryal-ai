@@ -10,14 +10,16 @@ import { useNav } from "@/components/layout/nav-config";
 import { useT } from "@/i18n/use-locale";
 import { MegaMenuProducts } from "@/components/layout/header/mega-menu-products";
 import { MegaMenuServices } from "@/components/layout/header/mega-menu-services";
-import { Magnetic } from "@/components/animations/magnetic";
-import { Button } from "@/components/ui/button";
-import { whatsappHref } from "@/lib/whatsapp";
+import { EASE_EMPH } from "@/lib/animations/motion";
 import { cn } from "@/lib/utils";
 
 type OpenMenu = "services" | "products" | null;
 
 const HOVER_DELAY = 120;
+
+/** Enlace de menú estilo qure.ai: DM Mono en mayúsculas con subrayado que se dibuja. */
+const NAV_ITEM =
+  "nav-link group/nav relative flex items-center gap-1 px-3.5 py-2 font-mono text-[13px] font-normal tracking-[0.06em] uppercase text-white/80 transition-colors duration-300 hover:text-white";
 
 export function NavDesktop() {
   const NAV = useNav();
@@ -42,12 +44,12 @@ export function NavDesktop() {
 
   const linkClass = (href: string) =>
     cn(
-      "text-sm font-medium text-white/85 transition-colors hover:text-white",
-      pathname === href && "text-white",
+      NAV_ITEM,
+      pathname === href && "is-active text-white",
     );
 
   return (
-    <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav.main}>
+    <nav className="hidden items-center justify-center gap-2 lg:flex" aria-label={t.nav.main}>
       <div
         className="relative"
         onMouseEnter={() => {
@@ -58,7 +60,7 @@ export function NavDesktop() {
       >
         <button
           type="button"
-          className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+          className={NAV_ITEM}
           aria-expanded={open === "services"}
           aria-haspopup="true"
           onClick={() => setOpen(open === "services" ? null : "services")}
@@ -66,7 +68,7 @@ export function NavDesktop() {
           {NAV.services.label}
           <ChevronDown
             className={cn(
-              "size-4 transition-transform",
+              "size-3.5 opacity-60 transition-transform duration-300",
               open === "services" && "rotate-180",
             )}
           />
@@ -74,11 +76,11 @@ export function NavDesktop() {
         <AnimatePresence>
           {open === "services" && (
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full left-0 z-50 mt-2 w-[min(520px,90vw)] overflow-hidden rounded-2xl border border-white/10 bg-[#070f20] shadow-2xl"
+              initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 6, filter: "blur(6px)" }}
+              transition={{ duration: 0.35, ease: EASE_EMPH }}
+              className="absolute top-full left-1/2 z-50 mt-3 -translate-x-1/2 w-[min(520px,90vw)] overflow-hidden rounded-2xl border border-white/10 bg-[#070f20] shadow-2xl"
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
@@ -98,7 +100,7 @@ export function NavDesktop() {
       >
         <button
           type="button"
-          className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+          className={NAV_ITEM}
           aria-expanded={open === "products"}
           aria-haspopup="true"
           onClick={() => setOpen(open === "products" ? null : "products")}
@@ -106,7 +108,7 @@ export function NavDesktop() {
           {NAV.products.label}
           <ChevronDown
             className={cn(
-              "size-4 transition-transform",
+              "size-3.5 opacity-60 transition-transform duration-300",
               open === "products" && "rotate-180",
             )}
           />
@@ -114,11 +116,11 @@ export function NavDesktop() {
         <AnimatePresence>
           {open === "products" && (
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.2 }}
-              className="absolute top-full right-0 z-50 mt-2 w-[min(640px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#070f20] shadow-2xl"
+              initial={{ opacity: 0, y: 10, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 6, filter: "blur(6px)" }}
+              transition={{ duration: 0.35, ease: EASE_EMPH }}
+              className="absolute top-full left-1/2 z-50 mt-3 -translate-x-1/2 w-[min(640px,calc(100vw-2.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-[#070f20] shadow-2xl"
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
             >
@@ -135,14 +137,6 @@ export function NavDesktop() {
         {NAV.blog.label}
       </Link>
 
-      <Magnetic className="ml-4">
-        <Button
-          href={whatsappHref("Hola, quiero conversar con Liryal.")}
-          size="md"
-        >
-          {NAV.contact.label}
-        </Button>
-      </Magnetic>
     </nav>
   );
 }

@@ -60,7 +60,7 @@ export function Faq() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.3, ease: [0.2, 0, 0, 1] }}
                     >
                       <p className='px-6 pb-6 text-sm leading-relaxed text-[#9aa8c7]'>{t.items[i]?.a ?? item.answer}</p>
                     </motion.div>

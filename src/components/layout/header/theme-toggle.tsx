@@ -15,7 +15,7 @@ function subscribe(onChange: () => void) {
   return () => mo.disconnect();
 }
 const getSnapshot = () => document.documentElement.classList.contains('tone-light');
-const getServerSnapshot = () => false;
+const getServerSnapshot = () => true;
 
 export function ThemeToggle({ className }: { className?: string }) {
   const light = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

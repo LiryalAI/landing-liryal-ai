@@ -36,8 +36,8 @@ export function Impact() {
         el.textContent = '0';
         gsap.to(obj, {
           val: target,
-          duration: 2,
-          ease: 'power3.out',
+          duration: 1.2,
+          ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           onUpdate: () => {
             el.textContent = String(Math.round(obj.val));
@@ -63,7 +63,7 @@ export function Impact() {
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.05} className='h-full'>
               <GlowCard className='p-6 sm:p-8'>
-                <p className='text-gradient-logo font-display text-4xl font-normal tracking-tight sm:text-5xl'>
+                <p className='text-gradient-logo font-display text-4xl font-light tracking-tight sm:text-5xl'>
                   <span data-count={s.end}>{s.end}</span>
                   {s.suffix === ' sem' ? t.weeks : s.suffix}
                 </p>

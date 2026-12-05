@@ -15,6 +15,13 @@ export const PRODUCTS: ProductItem[] = [
     badge: "SaaS",
   },
   {
+    slug: "deteccion-cancer-pulmon",
+    href: "/productos/deteccion-cancer-pulmon",
+    title: "Detección de Cáncer de Pulmón con IA",
+    description: "Señala nódulos sospechosos en radiografías de tórax y prioriza los casos.",
+    badge: "Nuevo",
+  },
+  {
     slug: "reconocimiento-anemia",
     href: "/productos/reconocimiento-anemia",
     title: "Reconocimiento de Anemia con IA",
