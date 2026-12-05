@@ -38,6 +38,13 @@ const display = DM_Sans({
   display: "swap",
 });
 
+/** Ignora el valor si en Vercel quedó el nombre de la variable en vez del código real. */
+const rawVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const googleVerification =
+  rawVerification && rawVerification !== "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"
+    ? rawVerification
+    : undefined;
+
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
@@ -49,7 +56,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: `${BRAND_NAME} AI — Health Tech · IA para la salud`,
-    template: `%s — ${BRAND_NAME}`,
+    template: `%s — ${BRAND_NAME} AI`,
   },
   description: DEFAULT_DESCRIPTION,
   applicationName: BRAND_NAME,
@@ -79,13 +86,11 @@ export const metadata: Metadata = {
     },
   },
   // Código de Google Search Console (Configuración → Verificación → etiqueta HTML).
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: googleVerification ? { google: googleVerification } : undefined,
   openGraph: {
     type: "website",
-    locale: "es_ES",
-    siteName: BRAND_NAME,
+    locale: "es_PE",
+    siteName: `${BRAND_NAME} AI`,
   },
 };
 

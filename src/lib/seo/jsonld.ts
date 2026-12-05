@@ -1,3 +1,6 @@
+import { COMPANY } from "@/content/company";
+import { WHATSAPP_E164 } from "@/lib/whatsapp";
+
 import { BRAND_NAME, DEFAULT_DESCRIPTION, SITE_URL } from "./constants";
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -9,11 +12,17 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": ORG_ID,
     name: BRAND_NAME,
+    alternateName: `${BRAND_NAME} AI`,
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/liryal-logo.png`,
-    description:
-      DEFAULT_DESCRIPTION,
-    sameAs: [] as string[],
+    logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/liryal-logo.png` },
+    description: DEFAULT_DESCRIPTION,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: `+${WHATSAPP_E164}`,
+      contactType: "sales",
+      availableLanguage: ["es", "en"],
+    },
+    sameAs: [COMPANY.social.linkedin],
   };
 }
 

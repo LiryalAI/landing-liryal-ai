@@ -3,31 +3,10 @@
 @import 'shadcn/tailwind.css';
 
 /*
- * Aether Neue (Sryga) — tipografía de titulares, la misma que usa qure.ai.
- * Es de pago: comprad la licencia WEB y copiad los archivos en /public/fonts/.
- * Mientras no existan, los titulares usan DM Sans ligera automáticamente.
+ * Aether Neue (de pago) se usa solo si está instalada en el equipo del visitante.
+ * Para servirla, comprad la licencia WEB, copiad los .woff2 en /public/fonts/ y
+ * añadid aquí los @font-face. Sin ellos, los titulares usan DM Sans ligera.
  */
-@font-face {
-  font-family: 'Aether Neue';
-  src: url('/fonts/AetherNeue-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Aether Neue';
-  src: url('/fonts/AetherNeue-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Aether Neue';
-  src: url('/fonts/AetherNeue-Medium.woff2') format('woff2');
-  font-weight: 500 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @theme inline {
   --color-background: var(--background);

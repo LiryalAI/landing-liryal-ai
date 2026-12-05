@@ -17,23 +17,27 @@ export function buildMetadata({
 }: BuildMetadataArgs): Metadata {
   const url = `${SITE_URL}${path}`;
   const image = ogImage ?? DEFAULT_OG;
+  const socialTitle = `${title} — Liryal AI`;
+  const ogImages = [
+    { url: image, width: 1200, height: 630, alt: "Liryal AI — Health Tech · IA para la salud" },
+  ];
 
   return {
     title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       type: "website",
-      locale: "es_ES",
-      siteName: "Liryal",
-      images: [{ url: image }],
+      locale: "es_PE",
+      siteName: "Liryal AI",
+      images: ogImages,
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [image],
     },
