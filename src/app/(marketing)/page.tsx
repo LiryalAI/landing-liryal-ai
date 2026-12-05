@@ -8,7 +8,6 @@ import { Impact } from "@/components/sections/home/impact";
 import { Platform } from "@/components/sections/home/platform";
 import { ValueLines } from "@/components/sections/home/value-lines";
 import { DeepAi } from "@/components/sections/home/deep-ai";
-import { PointOfView } from "@/components/sections/home/point-of-view";
 import { Evidence } from "@/components/sections/home/evidence";
 import { TrustBar } from "@/components/sections/home/trust-bar";
 import { CaseStudies } from "@/components/sections/home/case-studies";
@@ -38,7 +37,6 @@ export default function HomePage() {
       <Platform />
       <ValueLines />
       <DeepAi />
-      <PointOfView />
       <Evidence />
       <TrustBar />
       <CaseStudies />
