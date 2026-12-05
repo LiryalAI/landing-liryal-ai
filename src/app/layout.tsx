@@ -38,12 +38,16 @@ const display = DM_Sans({
   display: "swap",
 });
 
-/** Ignora el valor si en Vercel quedó el nombre de la variable en vez del código real. */
-const rawVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+/**
+ * Código de Google Search Console. Se lee solo en el servidor, así que va sin
+ * prefijo público (GOOGLE_SITE_VERIFICATION); el nombre antiguo sigue valiendo.
+ * Se ignora si contiene el nombre de la variable en vez del código real.
+ */
+const rawVerification = (
+  process.env.GOOGLE_SITE_VERIFICATION ?? process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+)?.trim();
 const googleVerification =
-  rawVerification && rawVerification !== "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION"
-    ? rawVerification
-    : undefined;
+  rawVerification && !/SITE_VERIFICATION$/.test(rawVerification) ? rawVerification : undefined;
 
 export const viewport: Viewport = {
   themeColor: [
