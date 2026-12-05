@@ -12,7 +12,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/brand/liryal-logo.png`,
     description:
-      "Consultora de software: desarrollo a medida, IA y automatización, productos SaaS.",
+      DEFAULT_DESCRIPTION,
     sameAs: [] as string[],
   };
 }

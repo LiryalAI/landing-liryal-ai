@@ -25,17 +25,17 @@ const CAPABILITIES = [
 ];
 
 const STEPS = [
-  { num: '01', title: 'Diagnóstico', desc: 'Entendemos el negocio, el stack y las prioridades.' },
-  { num: '02', title: 'Diseño', desc: 'Arquitectura, UX y roadmap con entregas claras.' },
-  { num: '03', title: 'Desarrollo', desc: 'Sprints ágiles con demos frecuentes.' },
-  { num: '04', title: 'Lanzamiento', desc: 'Deploy, monitoreo y handoff sin sorpresas.' },
-  { num: '05', title: 'Evolución', desc: 'Mejora continua y nuevas capacidades.' },
+  { num: '01', title: 'Datos', desc: 'Estudios médicos anonimizados y anotados por especialistas.' },
+  { num: '02', title: 'Entrenamiento', desc: 'Modelos de visión entrenados para cada patología.' },
+  { num: '03', title: 'Validación', desc: 'Pruebas clínicas junto a médicos especialistas.' },
+  { num: '04', title: 'Despliegue', desc: 'Integración en el flujo del hospital y monitoreo.' },
+  { num: '05', title: 'Evolución', desc: 'Mejora continua con nuevos datos y patologías.' },
 ];
 
 const AREAS = [
-  { label: 'Visión clínica', href: '/productos/reconocimiento-tuberculosis' },
-  { label: 'Automatización', href: '/servicios/ia-y-automatizacion' },
-  { label: 'Software a medida', href: '/servicios/desarrollo-de-software-a-medida' },
+  { label: 'Tuberculosis', href: '/productos/reconocimiento-tuberculosis' },
+  { label: 'Cáncer de pulmón', href: '/productos/deteccion-cancer-pulmon' },
+  { label: 'Anemia', href: '/productos/reconocimiento-anemia' },
 ];
 
 export function DeepAi() {

@@ -11,14 +11,10 @@ import { gsap, registerGsapPlugins } from '@/lib/animations/gsap-config';
 import { GlowCard, NavyBackdrop, SectionHeader } from './home-ui';
 
 const STATS = [
-  { end: 100, suffix: '+', label: 'Proyectos entregados' },
-  { end: 20, suffix: '+', label: 'Años de experiencia combinada' },
-  { end: 15, suffix: '+', label: 'Industrias atendidas' },
-  { end: 98, suffix: '%', label: 'Clientes satisfechos' },
-  { end: 24, suffix: '/7', label: 'Monitoreo de modelos en producción' },
-  { end: 3, suffix: ' sem', label: 'Para un MVP típico' },
-  { end: 120, suffix: 'h', label: 'Ahorradas al mes por cliente' },
-  { end: 60, suffix: '%', label: 'Consultas resueltas por agentes' },
+  { end: 3, decimals: 0, suffix: '', label: 'Proyectos de IA en salud' },
+  { end: 1.5, decimals: 1, suffix: 'M+', label: 'Datos médicos' },
+  { end: 24, decimals: 0, suffix: '/7', label: 'Monitoreo de modelos en producción' },
+  { end: 12, decimals: 0, suffix: ' s', label: 'Para priorizar un estudio' },
 ];
 
 export function Impact() {
@@ -32,6 +28,7 @@ export function Impact() {
 
       ref.current?.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
         const target = Number(el.dataset.count);
+        const decimals = Number(el.dataset.decimals ?? 0);
         const obj = { val: 0 };
         el.textContent = '0';
         gsap.to(obj, {
@@ -40,7 +37,7 @@ export function Impact() {
           ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           onUpdate: () => {
-            el.textContent = String(Math.round(obj.val));
+            el.textContent = obj.val.toFixed(decimals);
           },
         });
       });
@@ -64,8 +61,8 @@ export function Impact() {
             <Reveal key={s.label} delay={i * 0.05} className='h-full'>
               <GlowCard className='p-6 sm:p-8'>
                 <p className='text-gradient-logo font-display text-4xl font-light tracking-tight sm:text-5xl'>
-                  <span data-count={s.end}>{s.end}</span>
-                  {s.suffix === ' sem' ? t.weeks : s.suffix}
+                  <span data-count={s.end} data-decimals={s.decimals}>{s.end.toFixed(s.decimals)}</span>
+                  {s.suffix}
                 </p>
                 <div className='mt-5 h-px w-10 bg-gradient-to-r from-[#6cc4ff] to-transparent' />
                 <p className='mt-4 text-sm text-[#9aa8c7]'>{t.stats[i] ?? s.label}</p>

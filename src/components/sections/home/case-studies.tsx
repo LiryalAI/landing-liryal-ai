@@ -15,6 +15,8 @@ import { NavyBackdrop, SectionHeader } from './home-ui';
 /** Imagen de portada por caso; sin imagen se usa una portada gráfica con la métrica. */
 const THUMBS: Record<string, string> = {
   'health-ai': '/products/gradcam-overlay.jpg',
+  'lung-cancer': '/products/rx-torax.webp',
+  anemia: '/products/vision-clinician.png',
 };
 
 export function CaseStudies() {
@@ -82,7 +84,7 @@ export function CaseStudies() {
 
                   {/* Descripción */}
                   <p className='mt-4 flex-1 text-sm leading-relaxed text-[#9aa8c7]'>
-                    {study.client} — {tx?.result ?? study.result}
+                    {tx?.result ?? study.result}
                   </p>
                   <span className='sr-only'>{t.detail}</span>
                 </Link>

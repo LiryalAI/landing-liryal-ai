@@ -1,7 +1,7 @@
 export const COMPANY = {
   name: "Liryal",
   copyrightYear: 2026,
-  tagline: "Consultora de software",
+  tagline: "Health Tech · IA para la salud",
   email: "hola@liryal.com",
   splineSceneUrl:
     "https://prod.spline.design/t9JH8LKuKbSrJnsa/scene.splinecode",

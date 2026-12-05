@@ -12,7 +12,6 @@ import { PointOfView } from "@/components/sections/home/point-of-view";
 import { Evidence } from "@/components/sections/home/evidence";
 import { TrustBar } from "@/components/sections/home/trust-bar";
 import { CaseStudies } from "@/components/sections/home/case-studies";
-import { Testimonials } from "@/components/sections/home/testimonials";
 import { Faq } from "@/components/sections/home/faq";
 import { CtaFinal } from "@/components/sections/home/cta-final";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -21,9 +20,9 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { faqJsonLd } from "@/lib/seo/jsonld";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Consultora de software",
+  title: "Health Tech · Inteligencia artificial para la salud",
   description:
-    "Liryal: desarrollo de software a medida, IA en producción y productos digitales para empresas que quieren crecer con tecnología.",
+    "Liryal AI es una health tech especializada en salud: IA médica para detectar tuberculosis, cáncer de pulmón, tumores y anemia a tiempo.",
   path: "/",
 });
 
@@ -43,7 +42,6 @@ export default function HomePage() {
       <Evidence />
       <TrustBar />
       <CaseStudies />
-      <Testimonials />
       <Faq />
       <CtaFinal />
     </div>

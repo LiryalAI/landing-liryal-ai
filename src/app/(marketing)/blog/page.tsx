@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
   title: "Blog",
-  description: "Artículos sobre desarrollo de software, IA y transformación digital.",
+  description: "Artículos sobre inteligencia artificial médica, diagnóstico asistido y salud digital.",
   path: "/blog",
 });
 

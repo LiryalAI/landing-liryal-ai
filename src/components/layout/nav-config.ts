@@ -1,16 +1,7 @@
 import { useT } from "@/i18n/use-locale";
 import { PRODUCTS } from "@/content/products";
-import { SERVICE_NAV } from "@/content/services";
 
 export const NAV = {
-  services: {
-    label: "Servicios",
-    items: SERVICE_NAV.map((s) => ({
-      href: s.href,
-      title: s.shortTitle,
-      desc: s.description,
-    })),
-  },
   products: {
     label: "Productos",
     items: PRODUCTS.map((p) => ({
@@ -29,13 +20,6 @@ export const NAV = {
 export function useNav() {
   const t = useT().nav;
   return {
-    services: {
-      label: t.services,
-      items: NAV.services.items.map((item, i) => {
-        const slug = SERVICE_NAV[i].slug;
-        return { ...item, title: t.serviceItems[slug]?.title ?? item.title, desc: t.serviceItems[slug]?.desc ?? item.desc };
-      }),
-    },
     products: {
       label: t.products,
       items: NAV.products.items.map((item, i) => {

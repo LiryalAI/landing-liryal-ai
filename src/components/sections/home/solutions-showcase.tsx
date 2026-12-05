@@ -53,15 +53,6 @@ const SOLUTIONS: Solution[] = [
     phoneCrop: { img: CLINICIAN, r: [125, 300, 345, 600] },
     phone: { label: 'Ruta de adopción', status: 'En curso', ok: true },
   },
-  {
-    id: 'automatizacion',
-    title: 'IA y Automatización',
-    tagline: 'Agentes y flujos en producción, no en demos',
-    href: '/servicios/ia-y-automatizacion',
-    tablet: { img: VISOR, r: [0, 100, 640, 500], alt: 'Flujo automatizado de revisión de estudios' },
-    phoneCrop: { img: VISOR, r: [14, 322, 142, 450] },
-    phone: { label: 'Flujo activo', status: 'Completado', ok: true },
-  },
 ];
 
 export function SolutionsShowcase() {

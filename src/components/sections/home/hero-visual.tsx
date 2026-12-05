@@ -87,13 +87,13 @@ function Lead({ d, from, delay }: { d: string; from: [number, number]; delay: nu
 function Detector({ label, value, tone, delay }: { label: string; value: number; tone: 'coral' | 'blue'; delay: number }) {
   const reduce = useReducedMotion();
   return (
-    <div className='hero-chip rounded-2xl px-3.5 py-3'>
-      <div className='flex items-center justify-between gap-3'>
+    <div className='hero-chip w-max min-w-[8.5rem] rounded-2xl px-3.5 py-3'>
+      <div className='flex items-center justify-between gap-4 whitespace-nowrap'>
         <span className='flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase hero-chip-label'>
           <span className={tone === 'coral' ? 'size-1.5 rounded-full bg-[#ff5a4a]' : 'size-1.5 rounded-full bg-[#1f6fe5]'} />
           {label}
         </span>
-        <span className='font-mono text-xs hero-chip-value'>{value.toFixed(2)}</span>
+        <span className='shrink-0 font-mono text-xs hero-chip-value'>{value.toFixed(2)}</span>
       </div>
       <div className='mt-2 h-1 overflow-hidden rounded-full bg-[#9cc8ff]/20'>
         <motion.div
@@ -203,11 +203,17 @@ export function HeroVisual() {
       </Panel>
 
       {/* Detectores a la derecha */}
-      <Panel className='absolute top-[44%] right-[-1%] z-10 w-[27%]' delay={1.35} amp={5} dur={7}>
+      <Panel className='absolute top-[27%] right-[-2%] z-10 hidden sm:block' delay={1.2} amp={4} dur={7.5}>
+        <Detector label={t.tumors} value={0.84} tone='coral' delay={1.2} />
+      </Panel>
+      <Panel className='absolute top-[44%] right-[-1%] z-10' delay={1.35} amp={5} dur={7}>
         <Detector label={t.nodule} value={0.87} tone='coral' delay={1.35} />
       </Panel>
-      <Panel className='absolute top-[70%] right-[2%] z-10 w-[25%]' delay={1.6} amp={5} dur={8}>
+      <Panel className='absolute top-[70%] right-[2%] z-10' delay={1.6} amp={5} dur={8}>
         <Detector label={t.tb} value={0.92} tone='blue' delay={1.6} />
+      </Panel>
+      <Panel className='absolute top-[47%] left-[1%] z-10 hidden sm:block' delay={1.45} amp={4} dur={7}>
+        <Detector label={t.anemia} value={0.79} tone='blue' delay={1.45} />
       </Panel>
 
       {/* Mapa de calor + informe listo */}

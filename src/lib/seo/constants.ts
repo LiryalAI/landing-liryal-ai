@@ -1,9 +1,9 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://liryal-ai.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.liryal-ai.com";
 
 export const BRAND_NAME = "Liryal";
 
 export const DEFAULT_DESCRIPTION =
-  "Consultora de software especializada en desarrollo a medida, IA en producción y productos digitales.";
+  "Health tech especializada en salud: inteligencia artificial médica para detectar tuberculosis, cáncer de pulmón, tumores y anemia a tiempo.";
 
 export const DEFAULT_OG = "/opengraph-image";

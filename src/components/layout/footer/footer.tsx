@@ -15,30 +15,12 @@ export function Footer() {
     <footer className="tone-keep relative overflow-hidden border-t border-[#9cc8ff]/10 bg-[#02050c] text-ink-on-dark">
       <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-[#1f6fe5]/15 blur-[120px]" />
       <Container className="relative py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <Logo className="mb-4" />
             <p className="max-w-sm text-sm text-ink-on-dark/65 leading-relaxed">
               {t.footer.tagline}
             </p>
-          </div>
-
-          <div>
-            <h3 className="mb-4 font-mono text-xs font-medium tracking-widest uppercase text-accent-aqua">
-              {t.footer.services}
-            </h3>
-            <ul className="flex flex-col gap-2">
-              {NAV.services.items.map((s) => (
-                <li key={s.href}>
-                  <Link
-                    href={s.href}
-                    className="text-sm text-ink-on-dark/75 transition-colors hover:text-white"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div>

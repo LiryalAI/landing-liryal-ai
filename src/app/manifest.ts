@@ -6,7 +6,7 @@ const ICON_SIZES = [48, 72, 96, 144, 192, 256, 384, 512] as const;
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${BRAND_NAME} — Consultora de software`,
+    name: `${BRAND_NAME} AI — Health Tech`,
     short_name: BRAND_NAME,
     description: DEFAULT_DESCRIPTION,
     start_url: "/",

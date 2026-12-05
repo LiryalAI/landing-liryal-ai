@@ -6,33 +6,33 @@ export type FaqItem = {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: "timeline",
-    question: "¿Cuánto tarda un proyecto típico?",
+    id: "doctor",
+    question: "¿La IA reemplaza al médico?",
     answer:
-      "Un MVP funcional suele estar listo en 3–6 semanas según alcance. Proyectos enterprise pueden extenderse con entregas por fases.",
+      "No. Nuestros modelos son apoyo al diagnóstico: señalan hallazgos y priorizan casos, y la decisión final siempre es del médico.",
   },
   {
-    id: "stack",
-    question: "¿Con qué tecnologías trabajan?",
+    id: "data",
+    question: "¿Con qué datos se entrenan los modelos?",
     answer:
-      "Next.js, React, Node.js, Python, bases de datos SQL/NoSQL, cloud (AWS, GCP, Azure) y pipelines de IA (OpenAI, Anthropic, modelos open-source).",
+      "Con más de 1.5 millones de datos médicos anonimizados, anotados y revisados por especialistas.",
   },
   {
-    id: "team",
-    question: "¿Trabajan con equipos internos o reemplazan al equipo?",
+    id: "integration",
+    question: "¿Se integra con los sistemas de mi hospital?",
     answer:
-      "Nos integramos con tu equipo: podemos liderar el desarrollo, reforzar capacidades o actuar como squad dedicado según la etapa del proyecto.",
+      "Sí. Nos conectamos con PACS, HIS y visores DICOM para que la IA trabaje dentro del flujo clínico existente.",
   },
   {
-    id: "pricing",
-    question: "¿Cómo estructuran los precios?",
+    id: "privacy",
+    question: "¿Cómo protegen los datos de los pacientes?",
     answer:
-      "Ofrecemos proyectos a precio fijo, time & material y squads mensuales. Definimos el modelo en el diagnóstico inicial según claridad del alcance.",
+      "Trabajamos con datos anonimizados, cifrado en tránsito y en reposo, y control de acceso por rol.",
   },
   {
-    id: "support",
-    question: "¿Ofrecen soporte post-lanzamiento?",
+    id: "start",
+    question: "¿Cómo empiezo?",
     answer:
-      "Sí. Incluimos planes de mantenimiento, monitoreo y evolución del producto para que el software siga aportando valor después del go-live.",
+      "Agenda una demo: te mostramos el modelo con estudios reales y definimos juntos un piloto en tu centro.",
   },
 ];

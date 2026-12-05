@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildMetadata({
   title: "Nosotros",
-  description: "Conoce al equipo y la misión de Liryal, consultora de software.",
+  description: "Conoce al equipo y la misión de Liryal AI, health tech especializada en salud.",
   path: "/nosotros",
 });
 

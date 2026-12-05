@@ -106,7 +106,7 @@ export function HeroHome() {
             </Button>
           </motion.div>
 
-          <motion.dl {...fade(1)} className='mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-[#9cc8ff]/15 pt-8'>
+          <motion.dl {...fade(1)} className='mt-14 grid max-w-md grid-cols-2 gap-6 border-t border-[#9cc8ff]/15 pt-8'>
             {t.stats.map((st) => (
               <div key={st.label}>
                 <dt className='font-display text-3xl font-light text-white sm:text-4xl'>{st.value}</dt>

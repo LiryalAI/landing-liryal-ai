@@ -5,7 +5,6 @@
 
 const es = {
   nav: {
-    services: "Servicios",
     products: "Productos",
     about: "Nosotros",
     blog: "Blog",
@@ -16,18 +15,8 @@ const es = {
     closeMenu: "Cerrar menú",
     learnMore: "Conoce más",
     notSure: "¿No sabes por dónde empezar?",
-    freeDiagnosis: "Agenda un diagnóstico gratuito",
-    productsNote: "Productos de IA para el flujo clínico y la adopción en tu organización.",
-    serviceItems: {
-      "desarrollo-de-software-a-medida": {
-        title: "Desarrollo a medida",
-        desc: "Productos, plataformas y MVPs construidos con arquitectura escalable y entregas iterativas.",
-      },
-      "ia-y-automatizacion": {
-        title: "IA y Automatización",
-        desc: "Agentes, modelos y flujos automatizados en producción, no en demos.",
-      },
-    } as Record<string, { title: string; desc: string }>,
+    freeDiagnosis: "Agenda una demo gratuita",
+    productsNote: "IA médica para el flujo clínico: detección temprana y priorización de casos.",
     productItems: {
       "reconocimiento-tuberculosis": {
         title: "Detección de Tuberculosis",
@@ -52,8 +41,7 @@ const es = {
   },
   footer: {
     tagline:
-      "Consultora de software. Desarrollo a medida, IA en producción y productos digitales que impulsan tu negocio.",
-    services: "Servicios",
+      "Health tech especializada en salud. Inteligencia artificial médica para detectar antes y tratar a tiempo.",
     products: "Productos",
     company: "Empresa",
     contact: "Contacto",
@@ -62,15 +50,14 @@ const es = {
   home: {
     hero: {
       line1: [{ t: "Inteligencia" }, { t: "artificial" }],
-      line2: [{ t: "que" }, { t: "transforma", b: true, blue: true }, { t: "decisiones." }],
-      lead: "Desarrollo a medida, IA en producción y soluciones de visión clínica que convierten datos en decisiones.",
+      line2: [{ t: "para" }, { t: "la" }, { t: "salud.", b: true, blue: true }],
+      lead: "Somos una health tech especializada en salud: IA médica que ayuda a detectar cáncer, tumores, anemia y TBC a tiempo.",
       cta: "Solicita una demo",
       secondary: "Ver soluciones",
       scroll: "Bajar a soluciones",
       stats: [
-        { value: "100+", label: "Proyectos en producción" },
-        { value: "15+", label: "Industrias atendidas" },
-        { value: "3 sem", label: "Para un MVP funcional" },
+        { value: "3", label: "Proyectos de IA en salud" },
+        { value: "1.5M+", label: "Datos médicos" },
       ],
       visual: {
         xray: "Radiografía de tórax con regiones marcadas por la IA",
@@ -86,8 +73,10 @@ const es = {
         relevance: "Relevancia",
         patient: "Paciente acompañado por la IA de Liryal",
         triage: "Triaje IA",
-        nodule: "Nódulo pulmonar",
-        tb: "Tuberculosis",
+        nodule: "Cáncer",
+        tb: "TBC",
+        anemia: "Anemia",
+        tumors: "Tumores",
         report: "Informe listo",
         score: "Puntuación",
       },
@@ -131,47 +120,35 @@ const es = {
           label: "Ruta de adopción",
           status: "En curso",
         },
-        automatizacion: {
-          title: "IA y Automatización",
-          tagline: "Agentes y flujos en producción, no en demos",
-          alt: "Flujo automatizado de revisión de estudios",
-          label: "Flujo activo",
-          status: "Completado",
-        },
       } as Record<string, { title: string; tagline: string; alt: string; label: string; status: string }>,
     },
     impact: {
       eyebrow: "Impacto",
       title: "Nuestro impacto,",
       highlight: "cuantificado",
-      description: "Resultados medibles en cada proyecto que llevamos a producción.",
+      description: "IA médica entrenada y validada con datos clínicos reales.",
       stats: [
-        "Proyectos entregados",
-        "Años de experiencia combinada",
-        "Industrias atendidas",
-        "Clientes satisfechos",
+        "Proyectos de IA en salud",
+        "Datos médicos",
         "Monitoreo de modelos en producción",
-        "Para un MVP típico",
-        "Ahorradas al mes por cliente",
-        "Consultas resueltas por agentes",
+        "Para priorizar un estudio",
       ],
-      weeks: " sem",
     },
     platform: {
       eyebrow: "Plataforma",
-      title: "Plataforma integral,",
+      title: "Plataforma clínica,",
       highlight: "rendimiento real",
       description:
-        "Un solo socio tecnológico para diseñar, construir y operar software inteligente de punta a punta.",
+        "IA médica integrada al flujo de trabajo del hospital, del estudio al informe.",
       items: [
         {
           title: "Visión clínica",
           desc: "Visor radiológico con detección asistida de tuberculosis y anemia, mapas de atención explicables y reportes listos para el médico.",
         },
-        { title: "IA y Automatización", desc: "Agentes, modelos y flujos automatizados en producción." },
-        { title: "Desarrollo a medida", desc: "Plataformas y MVPs con arquitectura escalable." },
-        { title: "AI Adoption Platform", desc: "Aprendizaje aplicado, mentoría y agentes para tu equipo." },
-        { title: "Consultoría e integración", desc: "Diagnóstico, roadmap e integración con tus sistemas." },
+        { title: "Cáncer de pulmón", desc: "Señala nódulos sospechosos en radiografías de tórax y prioriza los casos." },
+        { title: "Anemia", desc: "Análisis hematológico asistido por inteligencia artificial." },
+        { title: "AI Adoption Platform", desc: "Aprendizaje aplicado, mentoría y agentes para equipos de salud." },
+        { title: "Integración clínica", desc: "Conexión con PACS, HIS y los sistemas de tu hospital." },
       ],
       tags: ["Tuberculosis", "Anemia", "Mapas ViT", "Reportes"],
     },
@@ -189,13 +166,13 @@ const es = {
         },
         {
           title: "Eficiencia operativa",
-          lead: "Menos tareas manuales",
-          desc: "Automatizamos flujos repetitivos para que tu equipo se enfoque en lo estratégico.",
+          lead: "Menos tiempo por estudio",
+          desc: "La IA prioriza los casos urgentes para que el equipo médico se enfoque en el paciente.",
         },
         {
-          title: "Viabilidad financiera",
-          lead: "Retorno medible desde el primer sprint",
-          desc: "Priorizamos por impacto y medimos cada entrega contra objetivos de negocio.",
+          title: "Acceso a diagnóstico",
+          lead: "Detección temprana donde más se necesita",
+          desc: "Llevamos apoyo diagnóstico a centros con pocos especialistas.",
         },
       ],
     },
@@ -206,9 +183,9 @@ const es = {
       tabs: ["Validación", "Capacidades", "Proceso"],
       validationTitle: "Resultados probados en entornos reales, no solo en laboratorio.",
       validation: [
-        { value: "15+", label: "Industrias atendidas" },
-        { value: "100+", label: "Proyectos en producción" },
-        { value: "3 sem", label: "Del diagnóstico al MVP" },
+        { value: "3", label: "Proyectos de IA en salud" },
+        { value: "1.5M+", label: "Datos médicos" },
+        { value: "12 s", label: "Para priorizar un estudio" },
         { value: "24/7", label: "Monitoreo de modelos" },
       ],
       capabilities: [
@@ -220,17 +197,17 @@ const es = {
         { title: "Seguimiento", desc: "Compara la evolución en el tiempo." },
       ],
       steps: [
-        { title: "Diagnóstico", desc: "Entendemos el negocio, el stack y las prioridades." },
-        { title: "Diseño", desc: "Arquitectura, UX y roadmap con entregas claras." },
-        { title: "Desarrollo", desc: "Sprints ágiles con demos frecuentes." },
-        { title: "Lanzamiento", desc: "Deploy, monitoreo y handoff sin sorpresas." },
-        { title: "Evolución", desc: "Mejora continua y nuevas capacidades." },
+        { title: "Datos", desc: "Estudios médicos anonimizados y anotados por especialistas." },
+        { title: "Entrenamiento", desc: "Modelos de visión entrenados para cada patología." },
+        { title: "Validación", desc: "Pruebas clínicas junto a médicos especialistas." },
+        { title: "Despliegue", desc: "Integración en el flujo del hospital y monitoreo." },
+        { title: "Evolución", desc: "Mejora continua con nuevos datos y patologías." },
       ],
       taglineA: "Donde otros empiezan amplio,",
       taglineB: "nosotros empezamos profundo.",
       paragraph:
-        "Antes de escribir código entendemos a fondo el problema, los datos y el contexto operativo. Así construimos soluciones que funcionan en el día a día.",
-      areas: ["Visión clínica", "Automatización", "Software a medida"],
+        "Nos dedicamos solo a la salud. Entendemos a fondo la patología, los datos clínicos y el día a día del médico para construir IA que funciona en el hospital.",
+      areas: ["Tuberculosis", "Cáncer de pulmón", "Anemia"],
     },
     trust: { title: "Con la confianza de", highlight: "organizaciones líderes" },
     cases: {
@@ -241,45 +218,22 @@ const es = {
       detail: "Ver detalle",
       items: [
         {
-          industry: "Fintech",
-          title: "Plataforma de pagos B2B",
-          result: "Reducción del 40% en tiempo de onboarding de comercios.",
-          metric: "-40% onboarding",
+          industry: "Radiología",
+          title: "Detección de tuberculosis",
+          result: "Modelo validado clínicamente con médicos especialistas.",
+          metric: "Tuberculosis",
         },
         {
-          industry: "Salud",
-          title: "Motor de diagnóstico asistido",
-          result: "Modelo en producción validado clínicamente con médicos especialistas.",
-          metric: "Validación clínica",
+          industry: "Radiología",
+          title: "Detección de cáncer de pulmón",
+          result: "Señala nódulos sospechosos y prioriza los casos urgentes.",
+          metric: "Cáncer de pulmón",
         },
         {
-          industry: "Retail",
-          title: "Automatización de inventario",
-          result: "Ahorro de 120 horas mensuales en operaciones manuales.",
-          metric: "120h/mes",
-        },
-      ],
-    },
-    testimonials: {
-      eyebrow: "Testimonios",
-      title: "Lo que dicen",
-      highlight: "nuestros clientes",
-      label: "Testimonio",
-      items: [
-        {
-          quote:
-            "Liryal entendió nuestro negocio desde el día uno. El MVP estuvo en producción en tres semanas y el equipo siguió iterando sin fricción.",
-          role: "CTO",
-        },
-        {
-          quote:
-            "Pasamos de pruebas de IA en laboratorio a un agente que atiende el 60% de consultas internas. Eso es valor real.",
-          role: "Director de Operaciones",
-        },
-        {
-          quote:
-            "La calidad del código y la comunicación técnica son de nivel senior. Recomendados para proyectos que no pueden fallar.",
-          role: "Fundadora",
+          industry: "Hematología",
+          title: "Detección de anemia",
+          result: "Análisis hematológico asistido por IA en tiempo real.",
+          metric: "Anemia",
         },
       ],
     },
@@ -290,24 +244,24 @@ const es = {
       description: "¿No encuentras tu respuesta? Escríbenos y te respondemos en menos de 24 horas.",
       items: [
         {
-          q: "¿Cuánto tarda un proyecto típico?",
-          a: "Un MVP funcional suele estar listo en 3–6 semanas según alcance. Proyectos enterprise pueden extenderse con entregas por fases.",
+          q: "¿La IA reemplaza al médico?",
+          a: "No. Nuestros modelos son apoyo al diagnóstico: señalan hallazgos y priorizan casos, y la decisión final siempre es del médico.",
         },
         {
-          q: "¿Con qué tecnologías trabajan?",
-          a: "Next.js, React, Node.js, Python, bases de datos SQL/NoSQL, cloud (AWS, GCP, Azure) y pipelines de IA (OpenAI, Anthropic, modelos open-source).",
+          q: "¿Con qué datos se entrenan los modelos?",
+          a: "Con más de 1.5 millones de datos médicos anonimizados, anotados y revisados por especialistas.",
         },
         {
-          q: "¿Trabajan con equipos internos o reemplazan al equipo?",
-          a: "Nos integramos con tu equipo: podemos liderar el desarrollo, reforzar capacidades o actuar como squad dedicado según la etapa del proyecto.",
+          q: "¿Se integra con los sistemas de mi hospital?",
+          a: "Sí. Nos conectamos con PACS, HIS y visores DICOM para que la IA trabaje dentro del flujo clínico existente.",
         },
         {
-          q: "¿Cómo estructuran los precios?",
-          a: "Ofrecemos proyectos a precio fijo, time & material y squads mensuales. Definimos el modelo en el diagnóstico inicial según claridad del alcance.",
+          q: "¿Cómo protegen los datos de los pacientes?",
+          a: "Trabajamos con datos anonimizados, cifrado en tránsito y en reposo, y control de acceso por rol.",
         },
         {
-          q: "¿Ofrecen soporte post-lanzamiento?",
-          a: "Sí. Incluimos planes de mantenimiento, monitoreo y evolución del producto para que el software siga aportando valor después del go-live.",
+          q: "¿Cómo empiezo?",
+          a: "Agenda una demo: te mostramos el modelo con estudios reales y definimos juntos un piloto en tu centro.",
         },
       ],
     },
@@ -315,7 +269,7 @@ const es = {
       titleA: "¿Listo para ver la",
       highlight: "diferencia",
       titleB: "?",
-      description: "En una sesión gratuita definimos alcance, stack y el camino más rápido a valor.",
+      description: "En una demo gratuita te mostramos la IA de Liryal con estudios reales y planificamos un piloto en tu centro.",
       primary: "Solicita una demo",
       secondary: "Conoce al equipo",
     },
@@ -326,7 +280,6 @@ export type Dictionary = typeof es;
 
 const en: Dictionary = {
   nav: {
-    services: "Services",
     products: "Products",
     about: "About",
     blog: "Blog",
@@ -337,18 +290,8 @@ const en: Dictionary = {
     closeMenu: "Close menu",
     learnMore: "Learn more",
     notSure: "Not sure where to start?",
-    freeDiagnosis: "Book a free assessment",
-    productsNote: "AI products for clinical workflows and adoption across your organization.",
-    serviceItems: {
-      "desarrollo-de-software-a-medida": {
-        title: "Custom software",
-        desc: "Products, platforms and MVPs built on scalable architecture with iterative delivery.",
-      },
-      "ia-y-automatizacion": {
-        title: "AI & Automation",
-        desc: "Agents, models and automated workflows in production, not in demos.",
-      },
-    },
+    freeDiagnosis: "Book a free demo",
+    productsNote: "Medical AI for clinical workflows: early detection and case prioritization.",
     productItems: {
       "reconocimiento-tuberculosis": {
         title: "Tuberculosis Detection",
@@ -373,8 +316,7 @@ const en: Dictionary = {
   },
   footer: {
     tagline:
-      "Software consultancy. Custom development, AI in production and digital products that grow your business.",
-    services: "Services",
+      "Health tech focused on healthcare. Medical AI to detect earlier and treat in time.",
     products: "Products",
     company: "Company",
     contact: "Contact",
@@ -383,15 +325,14 @@ const en: Dictionary = {
   home: {
     hero: {
       line1: [{ t: "Artificial" }, { t: "intelligence" }],
-      line2: [{ t: "that" }, { t: "transforms", b: true, blue: true }, { t: "decisions." }],
-      lead: "Custom development, AI in production and clinical vision solutions that turn data into decisions.",
+      line2: [{ t: "for" }, { t: "healthcare.", b: true, blue: true }],
+      lead: "We are a health tech focused on healthcare: medical AI that helps detect cancer, tumors, anemia and TB in time.",
       cta: "Request a demo",
       secondary: "See solutions",
       scroll: "Scroll to solutions",
       stats: [
-        { value: "100+", label: "Projects in production" },
-        { value: "15+", label: "Industries served" },
-        { value: "3 wks", label: "To a working MVP" },
+        { value: "3", label: "Healthcare AI projects" },
+        { value: "1.5M+", label: "Medical data points" },
       ],
       visual: {
         xray: "Chest X-ray with AI-highlighted regions",
@@ -407,8 +348,10 @@ const en: Dictionary = {
         relevance: "Relevance",
         patient: "Patient supported by Liryal AI",
         triage: "AI triage",
-        nodule: "Lung nodule",
-        tb: "Tuberculosis",
+        nodule: "Cancer",
+        tb: "TB",
+        anemia: "Anemia",
+        tumors: "Tumors",
         report: "Report ready",
         score: "Score"
       },
@@ -452,47 +395,35 @@ const en: Dictionary = {
           label: "Adoption path",
           status: "In progress",
         },
-        automatizacion: {
-          title: "AI & Automation",
-          tagline: "Agents and workflows in production, not in demos",
-          alt: "Automated study review workflow",
-          label: "Active flow",
-          status: "Completed",
-        },
       },
     },
     impact: {
       eyebrow: "Impact",
       title: "Our impact,",
       highlight: "quantified",
-      description: "Measurable results in every project we take to production.",
+      description: "Medical AI trained and validated on real clinical data.",
       stats: [
-        "Projects delivered",
-        "Years of combined experience",
-        "Industries served",
-        "Satisfied clients",
+        "Healthcare AI projects",
+        "Medical data points",
         "Model monitoring in production",
-        "For a typical MVP",
-        "Hours saved per client each month",
-        "Requests resolved by agents",
+        "To prioritize a study",
       ],
-      weeks: " wks",
     },
     platform: {
       eyebrow: "Platform",
-      title: "End-to-end platform,",
+      title: "Clinical platform,",
       highlight: "real performance",
       description:
-        "One technology partner to design, build and run intelligent software end to end.",
+        "Medical AI built into the hospital workflow, from study to report.",
       items: [
         {
           title: "Clinical vision",
           desc: "Radiology viewer with assisted tuberculosis and anemia detection, explainable attention maps and physician-ready reports.",
         },
-        { title: "AI & Automation", desc: "Agents, models and automated workflows in production." },
-        { title: "Custom software", desc: "Platforms and MVPs on scalable architecture." },
-        { title: "AI Adoption Platform", desc: "Applied learning, mentoring and agents for your team." },
-        { title: "Consulting & integration", desc: "Assessment, roadmap and integration with your systems." },
+        { title: "Lung cancer", desc: "Flags suspicious nodules on chest X-rays and prioritizes cases." },
+        { title: "Anemia", desc: "AI-assisted hematology analysis." },
+        { title: "AI Adoption Platform", desc: "Applied learning, mentoring and agents for healthcare teams." },
+        { title: "Clinical integration", desc: "Connects with PACS, HIS and your hospital systems." },
       ],
       tags: ["Tuberculosis", "Anemia", "ViT maps", "Reports"],
     },
@@ -509,13 +440,13 @@ const en: Dictionary = {
         },
         {
           title: "Operational efficiency",
-          lead: "Fewer manual tasks",
-          desc: "We automate repetitive workflows so your team can focus on strategy.",
+          lead: "Less time per study",
+          desc: "AI prioritizes urgent cases so the medical team can focus on the patient.",
         },
         {
-          title: "Financial viability",
-          lead: "Measurable return from the first sprint",
-          desc: "We prioritize by impact and measure every delivery against business goals.",
+          title: "Access to diagnosis",
+          lead: "Early detection where it is needed most",
+          desc: "We bring diagnostic support to centers with few specialists.",
         },
       ],
     },
@@ -526,9 +457,9 @@ const en: Dictionary = {
       tabs: ["Validation", "Capabilities", "Process"],
       validationTitle: "Results proven in real-world settings, not just in the lab.",
       validation: [
-        { value: "15+", label: "Industries served" },
-        { value: "100+", label: "Projects in production" },
-        { value: "3 wks", label: "From assessment to MVP" },
+        { value: "3", label: "Healthcare AI projects" },
+        { value: "1.5M+", label: "Medical data points" },
+        { value: "12 s", label: "To prioritize a study" },
         { value: "24/7", label: "Model monitoring" },
       ],
       capabilities: [
@@ -540,17 +471,17 @@ const en: Dictionary = {
         { title: "Tracking", desc: "Compares changes over time." },
       ],
       steps: [
-        { title: "Discovery", desc: "We understand the business, the stack and the priorities." },
-        { title: "Design", desc: "Architecture, UX and a roadmap with clear deliverables." },
-        { title: "Build", desc: "Agile sprints with frequent demos." },
-        { title: "Launch", desc: "Deploy, monitoring and a smooth handoff." },
-        { title: "Evolve", desc: "Continuous improvement and new capabilities." },
+        { title: "Data", desc: "Anonymized medical studies annotated by specialists." },
+        { title: "Training", desc: "Vision models trained for each condition." },
+        { title: "Validation", desc: "Clinical testing alongside specialist physicians." },
+        { title: "Deployment", desc: "Integration into the hospital workflow, with monitoring." },
+        { title: "Evolve", desc: "Continuous improvement with new data and conditions." },
       ],
       taglineA: "Where others start broad,",
       taglineB: "we start deep.",
       paragraph:
-        "Before writing code we deeply understand the problem, the data and the operational context. That is how we build solutions that work day to day.",
-      areas: ["Clinical vision", "Automation", "Custom software"],
+        "We work only in healthcare. We deeply understand the condition, the clinical data and the physician's day to day to build AI that works in the hospital.",
+      areas: ["Tuberculosis", "Lung cancer", "Anemia"],
     },
     trust: { title: "Trusted by", highlight: "leading organizations" },
     cases: {
@@ -561,45 +492,22 @@ const en: Dictionary = {
       detail: "See details",
       items: [
         {
-          industry: "Fintech",
-          title: "B2B payments platform",
-          result: "40% reduction in merchant onboarding time.",
-          metric: "-40% onboarding",
+          industry: "Radiology",
+          title: "Tuberculosis detection",
+          result: "Model clinically validated with specialist physicians.",
+          metric: "Tuberculosis",
         },
         {
-          industry: "Healthcare",
-          title: "Assisted diagnosis engine",
-          result: "Model in production, clinically validated with specialist physicians.",
-          metric: "Clinical validation",
+          industry: "Radiology",
+          title: "Lung cancer detection",
+          result: "Flags suspicious nodules and prioritizes urgent cases.",
+          metric: "Lung cancer",
         },
         {
-          industry: "Retail",
-          title: "Inventory automation",
-          result: "120 hours saved every month on manual operations.",
-          metric: "120h/month",
-        },
-      ],
-    },
-    testimonials: {
-      eyebrow: "Testimonials",
-      title: "What our",
-      highlight: "clients say",
-      label: "Testimonial",
-      items: [
-        {
-          quote:
-            "Liryal understood our business from day one. The MVP was in production in three weeks and the team kept iterating without friction.",
-          role: "CTO",
-        },
-        {
-          quote:
-            "We went from AI lab experiments to an agent that handles 60% of internal requests. That is real value.",
-          role: "Head of Operations",
-        },
-        {
-          quote:
-            "Senior-level code quality and technical communication. Highly recommended for projects that cannot fail.",
-          role: "Founder",
+          industry: "Hematology",
+          title: "Anemia detection",
+          result: "Real-time AI-assisted hematology analysis.",
+          metric: "Anemia",
         },
       ],
     },
@@ -610,24 +518,24 @@ const en: Dictionary = {
       description: "Can't find your answer? Write to us and we'll reply within 24 hours.",
       items: [
         {
-          q: "How long does a typical project take?",
-          a: "A working MVP is usually ready in 3–6 weeks depending on scope. Enterprise projects can extend with phased deliveries.",
+          q: "Does the AI replace the physician?",
+          a: "No. Our models are decision support: they flag findings and prioritize cases, and the final decision always belongs to the physician.",
         },
         {
-          q: "Which technologies do you work with?",
-          a: "Next.js, React, Node.js, Python, SQL/NoSQL databases, cloud (AWS, GCP, Azure) and AI pipelines (OpenAI, Anthropic, open-source models).",
+          q: "What data are the models trained on?",
+          a: "On more than 1.5 million anonymized medical data points, annotated and reviewed by specialists.",
         },
         {
-          q: "Do you work with in-house teams or replace them?",
-          a: "We integrate with your team: we can lead development, reinforce capabilities or act as a dedicated squad depending on the project stage.",
+          q: "Does it integrate with my hospital systems?",
+          a: "Yes. We connect with PACS, HIS and DICOM viewers so the AI works inside the existing clinical workflow.",
         },
         {
-          q: "How is pricing structured?",
-          a: "We offer fixed-price projects, time & materials and monthly squads. We define the model during the initial assessment based on scope clarity.",
+          q: "How do you protect patient data?",
+          a: "We work with anonymized data, encryption in transit and at rest, and role-based access control.",
         },
         {
-          q: "Do you offer post-launch support?",
-          a: "Yes. We include maintenance, monitoring and product evolution plans so the software keeps delivering value after go-live.",
+          q: "How do I get started?",
+          a: "Book a demo: we show you the model on real studies and plan a pilot at your center together.",
         },
       ],
     },
@@ -635,7 +543,7 @@ const en: Dictionary = {
       titleA: "Ready to see the",
       highlight: "difference",
       titleB: "?",
-      description: "In a free session we define scope, stack and the fastest path to value.",
+      description: "In a free demo we show you Liryal's AI on real studies and plan a pilot at your center.",
       primary: "Request a demo",
       secondary: "Meet the team",
     },

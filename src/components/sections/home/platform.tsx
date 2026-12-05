@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Bot, Code2, GraduationCap, Layers, ScanLine } from 'lucide-react';
+import { Activity, ArrowUpRight, Droplet, GraduationCap, Hospital, ScanLine } from 'lucide-react';
 
 import { Reveal } from '@/components/animations/reveal';
 import { Container } from '@/components/ui/container';
@@ -20,27 +20,27 @@ const ITEMS = [
     featured: true,
   },
   {
-    icon: Bot,
-    title: 'IA y Automatización',
-    desc: 'Agentes, modelos y flujos automatizados en producción.',
-    href: '/servicios/ia-y-automatizacion',
+    icon: Activity,
+    title: 'Cáncer de pulmón',
+    desc: 'Señala nódulos sospechosos en radiografías de tórax y prioriza los casos.',
+    href: '/productos/deteccion-cancer-pulmon',
   },
   {
-    icon: Code2,
-    title: 'Desarrollo a medida',
-    desc: 'Plataformas y MVPs con arquitectura escalable.',
-    href: '/servicios/desarrollo-de-software-a-medida',
+    icon: Droplet,
+    title: 'Anemia',
+    desc: 'Análisis hematológico asistido por inteligencia artificial.',
+    href: '/productos/reconocimiento-anemia',
   },
   {
     icon: GraduationCap,
     title: 'AI Adoption Platform',
-    desc: 'Aprendizaje aplicado, mentoría y agentes para tu equipo.',
+    desc: 'Aprendizaje aplicado, mentoría y agentes para equipos de salud.',
     href: '/productos/ai-adoption-platform',
   },
   {
-    icon: Layers,
-    title: 'Consultoría e integración',
-    desc: 'Diagnóstico, roadmap e integración con tus sistemas.',
+    icon: Hospital,
+    title: 'Integración clínica',
+    desc: 'Conexión con PACS, HIS y los sistemas de tu hospital.',
     href: '/contacto',
   },
 ];

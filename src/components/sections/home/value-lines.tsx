@@ -1,6 +1,6 @@
 'use client';
 
-import { HeartPulse, TrendingUp, Zap } from 'lucide-react';
+import { HeartPulse, Stethoscope, Zap } from 'lucide-react';
 
 import { Reveal } from '@/components/animations/reveal';
 import { Container } from '@/components/ui/container';
@@ -20,15 +20,15 @@ const LINES = [
     icon: Zap,
     num: '02',
     title: 'Eficiencia operativa',
-    lead: 'Menos tareas manuales',
-    desc: 'Automatizamos flujos repetitivos para que tu equipo se enfoque en lo estratégico.',
+    lead: 'Menos tiempo por estudio',
+    desc: 'La IA prioriza los casos urgentes para que el equipo médico se enfoque en el paciente.',
   },
   {
-    icon: TrendingUp,
+    icon: Stethoscope,
     num: '03',
-    title: 'Viabilidad financiera',
-    lead: 'Retorno medible desde el primer sprint',
-    desc: 'Priorizamos por impacto y medimos cada entrega contra objetivos de negocio.',
+    title: 'Acceso a diagnóstico',
+    lead: 'Detección temprana donde más se necesita',
+    desc: 'Llevamos apoyo diagnóstico a centros con pocos especialistas.',
   },
 ];
 

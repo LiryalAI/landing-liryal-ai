@@ -18,7 +18,7 @@ export function NavMobile() {
   const NAV = useNav();
   const t = useT();
   const [open, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState<"services" | "products" | null>(null);
+  const [expanded, setExpanded] = useState<"products" | null>(null);
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -36,7 +36,7 @@ export function NavMobile() {
     <div className="flex items-center gap-2 lg:hidden">
       <button
         type="button"
-        className="flex size-10 items-center justify-center rounded-lg text-white hover:bg-white/10"
+        className="flex size-10 items-center justify-center rounded-lg text-ink hover:bg-brand/10"
         aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
         onClick={() => setOpen(!open)}
       >
@@ -66,24 +66,6 @@ export function NavMobile() {
             </div>
 
             <nav className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-6" aria-label={t.nav.mobile}>
-              <AccordionSection
-                label={NAV.services.label}
-                expanded={expanded === "services"}
-                onToggle={() =>
-                  setExpanded(expanded === "services" ? null : "services")
-                }
-              >
-                {NAV.services.items.map((item) => (
-                  <MobileLink
-                    key={item.href}
-                    href={item.href}
-                    title={item.title}
-                    desc={item.desc}
-                    onNavigate={() => setOpen(false)}
-                  />
-                ))}
-              </AccordionSection>
-
               <AccordionSection
                 label={NAV.products.label}
                 expanded={expanded === "products"}

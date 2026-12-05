@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Liryal AI es solo salud: las antiguas páginas de servicios llevan al inicio.
+  async redirects() {
+    return [
+      { source: "/servicios/:path*", destination: "/", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

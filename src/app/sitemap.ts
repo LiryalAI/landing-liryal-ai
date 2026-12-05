@@ -4,8 +4,6 @@ import { SITE_URL } from "@/lib/seo/constants";
 
 const routes = [
   "",
-  "/servicios/desarrollo-de-software-a-medida",
-  "/servicios/ia-y-automatizacion",
   "/productos/reconocimiento-tuberculosis",
   "/productos/deteccion-cancer-pulmon",
   "/productos/reconocimiento-anemia",
