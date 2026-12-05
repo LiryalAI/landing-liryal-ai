@@ -3,7 +3,6 @@
 import { useRef } from 'react';
 
 import { KineticText } from '@/components/animations/kinetic-text';
-import { MetaIn } from '@/components/animations/meta-in';
 import { Container } from '@/components/ui/container';
 import { useLocale } from '@/i18n/use-locale';
 import {
@@ -16,14 +15,12 @@ import {
 
 const COPY = {
   es: {
-    label: 'Nuestra visión',
     statements: [
       ['IA clínica', 'basada en evidencia'],
       ['Del diagnóstico', 'a la acción'],
     ],
   },
   en: {
-    label: 'Our point of view',
     statements: [
       ['Clinical AI', 'grounded in evidence'],
       ['From detection', 'to action'],
@@ -93,22 +90,18 @@ export function PointOfView() {
         <div data-sweep className='pov-sweep' />
       </div>
 
-      <Container className='relative flex flex-col py-20 md:py-28'>
-        <MetaIn className='font-mono text-xs tracking-[0.14em] text-[#6cc4ff] uppercase'>
-          {t.label}
-        </MetaIn>
-
-        <div className='relative mt-10 grid min-h-[2.3em] items-center text-[clamp(2.6rem,7.5vw,7rem)] md:mt-12'>
+      <Container className='relative flex flex-col py-16 md:py-24'>
+        <div aria-live='off' className='relative grid min-h-[2.2em] items-center text-center text-[clamp(2.4rem,7vw,6.5rem)]'>
           {t.statements.map(([a, b], i) => (
             <p
               key={`${locale}-${i}`}
               data-pov-frame
-              className={`${i > 0 ? 'invisible ' : ''}col-start-1 row-start-1 font-display text-[1em] leading-[1.02] font-light tracking-[-0.035em] [perspective:600px] lg:text-center`}
+              className={`${i > 0 ? 'invisible ' : ''}col-start-1 row-start-1 font-display text-[1em] leading-[1.02] font-light tracking-[-0.035em] [perspective:600px]`}
             >
-              <span className='block text-[0.5em] lg:-translate-x-[18%]'>
+              <span className='block text-[0.45em] tracking-[-0.02em]'>
                 <KineticText text={a} gradient manual />
               </span>
-              <span className='block'>
+              <span className='mt-1 block'>
                 <KineticText text={b} gradient manual />
               </span>
             </p>
